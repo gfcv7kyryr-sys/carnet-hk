@@ -16,7 +16,7 @@ aeroport>kowloon-station
   train        31237 m  voies de la ligne Airport Express|機場快綫 (relation 5317238 (Airport Express)) jusqu'à Kowloon / 九龍 Kowloon / 九龍 (OSM nœud 1295654836, relation 5317238 (Airport Express))
 
 kowloon-station>hotel-a
-  taxi          2766 m  OSRM en voiture sur OpenStreetMap (4 min estimées)
+  taxi          3381 m  OSRM en voiture sur OpenStreetMap (6 min estimées)
 
 hotel-a>kowloon-park
   walk          1039 m  OSRM à pied sur OpenStreetMap (13 min estimées)
