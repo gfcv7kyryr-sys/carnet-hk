@@ -690,7 +690,8 @@
     },
     {
      "img": "travelos/kids/histoires/j12-p10.webp",
-     "text": "Au-dessus du château, les feux d'artifice éclatent : des étoiles, des fleurs, des cœurs. Xiao Long et le petit éléphant les regardent, assis sur le même banc. [softly] Être petit, parfois, ça énerve. Mais ça a aussi ses trésors. Bonne nuit, petit dragon au cœur ouvert."
+     "text": "Au-dessus du château, les feux d'artifice éclatent : des étoiles, des fleurs, des cœurs. Xiao Long et le petit éléphant les regardent, assis sur le même banc. [softly] Être petit, parfois, ça énerve. Mais ça a aussi ses trésors. Bonne nuit, petit dragon au cœur ouvert.",
+     "audio": "travelos/kids/audio/j12-p10.mp3"
     }
    ]
   },
@@ -701,44 +702,54 @@
    "pages": [
     {
      "img": "travelos/kids/histoires/j13-p01.webp",
-     "text": "[mysterious] C'est le dernier jour du voyage. Sur l'île de Lantau, Xiao Long trouve un vieux papier coincé sous une pierre. Une carte ! Avec une grande croix rouge et quelques mots : [whispers] « Le plus beau trésor de ton voyage t'attend en haut des marches. »"
+     "text": "[mysterious] C'est le dernier jour du voyage. Sur l'île de Lantau, Xiao Long trouve un vieux papier coincé sous une pierre. Une carte ! Avec une grande croix rouge et quelques mots : [whispers] « Le plus beau trésor de ton voyage t'attend en haut des marches. »",
+     "audio": "travelos/kids/audio/j13-p01.mp3"
     },
     {
      "img": "travelos/kids/histoires/j13-p02.webp",
-     "text": "[excited] Un trésor ! Xiao Long monte dans une petite cabine qui vole au-dessus de la mer, accrochée à un câble. Tout en bas, il voit des bateaux, des îles et des avions. [awe] Et au loin, sur la montagne, un immense Bouddha assis, tout en bronze, qui sourit au ciel."
+     "text": "[excited] Un trésor ! Xiao Long monte dans une petite cabine qui vole au-dessus de la mer, accrochée à un câble. Tout en bas, il voit des bateaux, des îles et des avions. [awe] Et au loin, sur la montagne, un immense Bouddha assis, tout en bronze, qui sourit au ciel.",
+     "audio": "travelos/kids/audio/j13-p02.mp3"
     },
     {
      "img": "travelos/kids/histoires/j13-p03.webp",
-     "text": "Au pied du grand escalier, Xiao Long compte les marches. Il y en a beaucoup, beaucoup, beaucoup : plus de deux cents ! [determined] « Un trésor, ça se mérite », souffle-t-il. Et il commence à monter. Une marche, deux marches, trois marches…"
+     "text": "Au pied du grand escalier, Xiao Long compte les marches. Il y en a beaucoup, beaucoup, beaucoup : plus de deux cents ! [determined] « Un trésor, ça se mérite », souffle-t-il. Et il commence à monter. Une marche, deux marches, trois marches…",
+     "audio": "travelos/kids/audio/j13-p03.mp3"
     },
     {
      "img": "travelos/kids/histoires/j13-p04.webp",
-     "text": "À mi-chemin, il s'arrête pour souffler. Et là, sur une marche, il trouve… [pause] une plume rose. [curious] Une plume de flamant ! Il se souvient de son tout premier jour : la tortue, le flamant tout mouillé, et son premier nǐ hǎo."
+     "text": "À mi-chemin, il s'arrête pour souffler. Et là, sur une marche, il trouve… [pause] une plume rose. [curious] Une plume de flamant ! Il se souvient de son tout premier jour : la tortue, le flamant tout mouillé, et son premier nǐ hǎo.",
+     "audio": "travelos/kids/audio/j13-p04.mp3"
     },
     {
      "img": "travelos/kids/histoires/j13-p05.webp",
      "text": "Un peu plus haut, il entend : [playfully] ding-ding ! Une petite cloche est accrochée à la rambarde. Ding-Ding, le petit tram courageux ! Sur la marche suivante, une goutte de peinture arc-en-ciel : le petit nuage ! Puis une miette de tartelette dorée. [pause] Qui a bien pu laisser tous ces indices ?",
+     "audio": "travelos/kids/audio/j13-p05.mp3",
      "pos": "top"
     },
     {
      "img": "travelos/kids/histoires/j13-p06.webp",
-     "text": "Marche après marche, les souvenirs reviennent : une feuille de bambou pour les trois pandas, une petite glace carrée pour Bip, une plume noire pour Noiraud, une petite lanterne rouge pour les chouettons. [softly] Le cœur de Xiao Long devient tout chaud."
+     "text": "Marche après marche, les souvenirs reviennent : une feuille de bambou pour les trois pandas, une petite glace carrée pour Bip, une plume noire pour Noiraud, une petite lanterne rouge pour les chouettons. [softly] Le cœur de Xiao Long devient tout chaud.",
+     "audio": "travelos/kids/audio/j13-p06.mp3"
     },
     {
      "img": "travelos/kids/histoires/j13-p07.webp",
-     "text": "Tout en haut, devant le grand Bouddha, il y a un coffre. Xiao Long l'ouvre, le cœur battant… [pause] Le coffre est vide. Juste un miroir, au fond. Xiao Long y voit son reflet. [surprised] « Vide ? Mais… où est le trésor ? »"
+     "text": "Tout en haut, devant le grand Bouddha, il y a un coffre. Xiao Long l'ouvre, le cœur battant… [pause] Le coffre est vide. Juste un miroir, au fond. Xiao Long y voit son reflet. [surprised] « Vide ? Mais… où est le trésor ? »",
+     "audio": "travelos/kids/audio/j13-p07.mp3"
     },
     {
      "img": "travelos/kids/histoires/j13-p08.webp",
-     "text": "Alors il entend des voix derrière lui. Il se retourne. [excited] Ils sont tous là ! L'écureuil, la tortue, le flamant, Ding-Ding, le petit nuage, le lion de danse, la grue du train, les trois pandas, Bip, Noiraud, la maman chouette, le petit éléphant… [shouts] « Surprise ! »"
+     "text": "Alors il entend des voix derrière lui. Il se retourne. [excited] Ils sont tous là ! L'écureuil, la tortue, le flamant, Ding-Ding, le petit nuage, le lion de danse, la grue du train, les trois pandas, Bip, Noiraud, la maman chouette, le petit éléphant… [shouts] « Surprise ! »",
+     "audio": "travelos/kids/audio/j13-p08.mp3"
     },
     {
      "img": "travelos/kids/histoires/j13-p09.webp",
-     "text": "« C'est nous qui avons laissé les indices ! » dit l'écureuil. [warmly] « Le trésor, c'est tout ce que tu as vécu, dit Noiraud. Et les amis que tu t'es faits. » Xiao Long a les yeux qui brillent. [pause] Combien d'amis s'est-il faits pendant ce voyage ? Tellement qu'il n'arrive plus à les compter. En chinois, ami se dit péngyou."
+     "text": "« C'est nous qui avons laissé les indices ! » dit l'écureuil. [warmly] « Le trésor, c'est tout ce que tu as vécu, dit Noiraud. Et les amis que tu t'es faits. » Xiao Long a les yeux qui brillent. [pause] Combien d'amis s'est-il faits pendant ce voyage ? Tellement qu'il n'arrive plus à les compter. En chinois, ami se dit péngyou.",
+     "audio": "travelos/kids/audio/j13-p09.mp3"
     },
     {
      "img": "travelos/kids/histoires/j13-p10.webp",
-     "text": "[softly] Le soir, dans l'avion, Xiao Long regarde par le hublot. En bas, Hong Kong brille de mille lumières. Il pose la patte sur son cœur et dit merci, xièxie, à tous ses péngyou. [warmly] Le plus beau trésor d'un voyage ne tient pas dans un coffre. Il tient dans le cœur. Bonne nuit, et zàijiàn."
+     "text": "[softly] Le soir, dans l'avion, Xiao Long regarde par le hublot. En bas, Hong Kong brille de mille lumières. Il pose la patte sur son cœur et dit merci, xièxie, à tous ses péngyou. [warmly] Le plus beau trésor d'un voyage ne tient pas dans un coffre. Il tient dans le cœur. Bonne nuit, et zàijiàn.",
+     "audio": "travelos/kids/audio/j13-p10.mp3"
     }
    ]
   }

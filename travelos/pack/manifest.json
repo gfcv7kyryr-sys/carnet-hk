@@ -1,6 +1,6 @@
 {
  "formatVersion": 1,
- "packVersion": "de4af61e4533",
+ "packVersion": "987770c85a86",
  "files": [
   {
    "path": "audio/a-ma.mp3",
@@ -2448,6 +2448,61 @@
    "sha256": "b730cb954252a970ae4f33edc1f501df0c2d2566c77e134ab19f0d47d4ae586e"
   },
   {
+   "path": "travelos/kids/audio/j12-p10.mp3",
+   "size": 487238,
+   "sha256": "03a0bc191d7377c182d531b3168f53d2abd275832dfd06dc9f76dc283f11538c"
+  },
+  {
+   "path": "travelos/kids/audio/j13-p01.mp3",
+   "size": 367862,
+   "sha256": "2108288c9133f873eefe0a989c3aa73bd6c45b7844f4427f5ebb8ddc230ec68d"
+  },
+  {
+   "path": "travelos/kids/audio/j13-p02.mp3",
+   "size": 436825,
+   "sha256": "13563c86a397ede55d308ba5eec716b846b84207dbf5d9b98148ed15f9f70c98"
+  },
+  {
+   "path": "travelos/kids/audio/j13-p03.mp3",
+   "size": 439333,
+   "sha256": "7d96bd2697ffaebf4ac5ab886f7cd76509c97af33964ccd25d7c51ac621b9cdb"
+  },
+  {
+   "path": "travelos/kids/audio/j13-p04.mp3",
+   "size": 431183,
+   "sha256": "a11949562f54b613042833913f6c5cf15da61426777c0e9cd5535bf77b5cdde2"
+  },
+  {
+   "path": "travelos/kids/audio/j13-p05.mp3",
+   "size": 532747,
+   "sha256": "890162d8204562ba91afe0a3f5807f5187a7475dd92cc2584e9039f08c985227"
+  },
+  {
+   "path": "travelos/kids/audio/j13-p06.mp3",
+   "size": 380401,
+   "sha256": "af64cde453d3af7620d5fa931abe34e5458534b3536ef62677d85161d65797e8"
+  },
+  {
+   "path": "travelos/kids/audio/j13-p07.mp3",
+   "size": 419898,
+   "sha256": "f93f984457ef40d4f5f5af9b694b12fc20933aba5fe32de5782bb3c6c1447f48"
+  },
+  {
+   "path": "travelos/kids/audio/j13-p08.mp3",
+   "size": 438079,
+   "sha256": "36ebdaafeaadb08cb9fbe82c6695d35e0e3ab863aedcbddf7e93d4db88ee28d3"
+  },
+  {
+   "path": "travelos/kids/audio/j13-p09.mp3",
+   "size": 574125,
+   "sha256": "2b21de3d1e6be3459e86eb7efca3df099e4dcf7f598096feda21e93016ac60f1"
+  },
+  {
+   "path": "travelos/kids/audio/j13-p10.mp3",
+   "size": 507671,
+   "sha256": "e325b47f51455e77e6a35c233e461b8e3bfc00939af47a083981154506ae2590"
+  },
+  {
    "path": "travelos/kids/histoires/j01-p01.webp",
    "size": 213700,
    "sha256": "a3f45cc2dbb7aaa175ed10856220fd62d091e1d18d0b3dc3422d9961cabe055c"
@@ -3114,8 +3169,8 @@
   },
   {
    "path": "travelos/pack/pack.json",
-   "size": 1220316,
-   "sha256": "de4af61e4533ccd16cc87b073729330c80c0680a889560ab56a5ec4f6888d837"
+   "size": 1220778,
+   "sha256": "987770c85a86290e254d70ae47f7392f4b923ffb1ebf5cfe5a43370fb4e9d40e"
   },
   {
    "path": "travelos/scenes/j1-1-bg.webp",
