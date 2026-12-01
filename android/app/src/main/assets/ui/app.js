@@ -1440,7 +1440,7 @@ function viewMore(seg) {
 }
 function moreContent() {
   return `<div class="tile"><h3>Contenu du voyage</h3>
-    <p>Textes, images et audios viennent du carnet de route. Ils se téléchargent une fois en Wi-Fi (environ 115 Mo la première fois, puis seulement ce qui a changé) et restent ensuite disponibles sans réseau.</p>
+    <p>Textes, images et audios viennent du carnet de route. Ils se téléchargent une fois en Wi-Fi (${P?.syncBytes ? `environ ${Math.round(P.syncBytes / 1048576)} Mo` : "quelques centaines de Mo"} la première fois, puis seulement ce qui a changé) et restent ensuite disponibles sans réseau.</p>
     <ul class="kv" id="syncKv"></ul><div class="progress" id="syncBar" hidden><i></i></div>
     <div class="acts"><button class="pill red" id="syncBtn">Synchroniser maintenant</button><button class="pill" data-settings="wifi">Réglages Wi-Fi</button></div></div>`;
 }

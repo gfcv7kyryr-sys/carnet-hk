@@ -380,7 +380,14 @@ for (const path of [...referenced].sort()) {
   files.push({ path, size: statSync(full).size, sha256: createHash("sha256").update(data).digest("hex") });
 }
 if (absent.length) console.warn(`Médias cités mais absents du dépôt : ${absent.join(", ")}`);
-const version = createHash("sha256").update(json).digest("hex").slice(0, 12);
+// Poids réel de la synchro (médias seulement) : l'interface l'affiche d'après le paquet, plus de chiffre écrit à la main.
+pack.syncBytes = files.filter((f) => f.path !== "travelos/pack/pack.json").reduce((n, f) => n + f.size, 0);
+const finalJson = JSON.stringify(pack);
+writeFileSync(join(packDir, "pack.json"), finalJson);
+writeFileSync(join(seedDir, "pack.json"), finalJson);
+const self = files.find((f) => f.path === "travelos/pack/pack.json");
+if (self) { self.size = Buffer.byteLength(finalJson); self.sha256 = createHash("sha256").update(finalJson).digest("hex"); }
+const version = createHash("sha256").update(finalJson).digest("hex").slice(0, 12);
 const manifest = { formatVersion: 1, packVersion: version, files };
 writeFileSync(join(packDir, "manifest.json"), JSON.stringify(manifest, null, 1) + "\n");
 
