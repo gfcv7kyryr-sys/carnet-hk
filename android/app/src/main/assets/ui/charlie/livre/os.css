@@ -1,0 +1,14 @@
+/* Dans l'espace de Charlie : seulement le livre, sans les outils de l'atelier d'édition. */
+.top,.work,.nav .opt{display:none!important}
+html,body{background:#2B2420;margin:0;overflow:hidden;height:100%}
+body{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.nav{color:#F5ECD8}
+.nav button{min-width:56px;min-height:48px;font-size:28px}
+.sp.lk{opacity:.4}
+.sp.lk::after{content:" 🔒";font-size:.8em}
+#xlh{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:50;background:rgba(30,18,8,.86);color:#f4e7c3;font:600 17px system-ui,sans-serif;padding:10px 18px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none}
+#xlh.on{opacity:1;transform:translate(-50%,0)}
+.where{color:#E9DCC0}
+.nav button{background:#F5ECD8;color:#2B2420;border:0;border-radius:999px}
+.sp{color:#F5ECD8;border-color:rgba(245,236,216,.35)}
+.sp[aria-pressed=true]{color:#2B2420;background:#F5ECD8}

@@ -383,3 +383,16 @@ body[data-view=home] #kv{top:0}
 #sheet{z-index:400}
 #sheet .sh-x{background:transparent;color:#8A5A2B}
 #sheet[hidden]{display:none!important}
+/* Accueil : six portes (les deux livres, les histoires, le passeport, le coloriage, la musique) */
+.ab-band{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:8px;padding:0 12px 20px;padding-top:62px}
+.ab-door b{font-size:clamp(15px,1.55vw,22px);text-align:center;line-height:1.15;min-height:2.3em;display:flex;align-items:flex-start;justify-content:center}
+.ab-med{width:clamp(88px,10.4vw,150px)}
+.ab-med.ph{overflow:hidden}
+.ab-med.ph img{left:7px;top:7px;bottom:auto;width:calc(100% - 14px);height:calc(100% - 14px);transform:none;border-radius:50%;object-fit:cover;filter:none}
+@media (orientation:portrait){.ab-band{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:56px;padding-top:70px}.ab-med{width:clamp(96px,22vw,150px)}.ab-door b{font-size:clamp(15px,3vw,21px)}}
+/* Les deux livres s'ouvrent en plein cadre sous la barre du haut */
+body[data-view=livre] #kv,body[data-view=cahier] #kv{padding:0;overflow:hidden;background:#1E1A18}
+.ab-frame{display:block;width:100%;height:100%;border:0}
+/* Passeport : les tampons à gagner (jour ouvert) clignotent doucement */
+.pp-tray img.pp-win{cursor:pointer;touch-action:manipulation;opacity:.55;filter:grayscale(.6);animation:ppwin 1.6s ease-in-out infinite}
+@keyframes ppwin{50%{opacity:.85;transform:scale(1.05)}}

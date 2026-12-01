@@ -148,7 +148,7 @@ function step(d) {
   else { if (one && half) go(idx, 0, -1); else if (idx > 0) go(idx - 1, single() ? 1 : 0, -1); }
 }
 $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
-addEventListener('keydown', e => { if (!$$('.ov').some(o => !o.hidden)) { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); } });
+addEventListener('keydown', e => { if (view === 'carnet' && !$$('.ov').some(o => !o.hidden)) { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); } });
 addEventListener('resize', () => { layout(); });
 /* balayage */
 let sx = null, sy = 0, st = 0;
@@ -500,11 +500,13 @@ function openTOC() {
   ov.hidden = false; const c = $('.cur', body); if (c) c.scrollIntoView({ block: 'center' });
 }
 $('#btn-menu').onclick = openTOC;
-$$('[data-close]').forEach(b => b.onclick = () => { b.closest('.ov').hidden = true; if (b.closest('#pass')) go(idx, half); });
+$$('[data-close]').forEach(b => b.onclick = () => { b.closest('.ov').hidden = true; if (b.closest('#pass') && view === 'carnet') go(idx, half); });
 
 /* ======================================================================
    PASSEPORT
    ====================================================================== */
+/* Les tampons des lieux, jour par jour : ils arrivent dans le passeport quand le jour s'ouvre. */
+const STAMPS = [["e09b984a472a4627bde741222bf77c1a", "Tampon du parc de Kowloon", 1], ["a1997b97f69cd902359e62480d45a81f", "Tampon de la jonque", 1], ["191ccce57991b8a49db66abbea856cb7", "Tampon de la baie de Hong Kong", 1], ["3671d40040f64f852eb743bead929a88", "Tampon du Star Ferry", 2], ["9c9ba128acd553ec36d033de1c5d4c4f", "Tampon du Peak Tram", 2], ["792a788cd1f397406c3fb28bc21bab16", "Tampon du temple Man Mo", 2], ["441d52cf801b2c21a2aa32722e618993", "Tampon de Tai Kwun", 2], ["822f250934e0a4874c4c02ccdcc53bd3", "Tampon du tram ding-ding", 2], ["60575c3ce10c3d25ac8a5e4225fddbb5", "Tampon du Monster Building", 2], ["1310afe6beaf43a03a13afede8ba4ee7", "Tampon du temple Wong Tai Sin", 3], ["dd967608237c3d19ad87f23b7b750a60", "Tampon de Choi Hung", 3], ["ae5dfb14b0eede160ac3cc3155ab44ec", "Tampon du jardin Nan Lian", 3], ["c8c72cb4e84ad7130306b0b4bef97496", "Tampon des Dix Mille Bouddhas", 3], ["0ba3cd895659cc6cf200f8accdcac6d2", "Tampon des ruines de Saint-Paul", 4], ["026f33d4fa23130d5dbc1d678e7b0e23", "Tampon de la place du Sénat", 4], ["dc756c992ce96129ab7d0779410a16aa", "Tampon de la tour Eiffel de Macao", 4], ["8dafd54496b4c0bc86ff7bea900ddf9d", "Tampon du train Hong Kong – Canton", 5], ["061c4846e0b6c55c87ecb30cbc17b1ea", "Tampon de la tour de Canton", 5], ["5caf887d23872dc3f14ec9fd8ab4fbd7", "Tampon de la rivière des Perles", 5], ["d26c4f8e532dd3c99b65da19d343a9af", "Tampon des pandas de Chimelong", 6], ["3a82b9b033a23805ba8e3c5276fbb78c", "Tampon des tigres blancs", 6], ["2156b1f5fb6ed957e489f3b61e32f476", "Tampon du safari", 6], ["b2e6a4c7295d38522ade2e3c83f0d44c", "Tampon des drones de Shenzhen", 7], ["fe467e27d2e4ad9e828c62baf8495f1a", "Tampon des robots", 7], ["7c23f8f7e7e90fadf4a39b9d69957b56", "Tampon de la tour Ping An", 7], ["89b2c1b07fd709e9f576cebac4e458ee", "Tampon des cinq moutons", 8], ["b6945938f8620076fa486ba93cbdc838", "Tampon de la maison Chen", 8], ["18dd13b31f66486a26f7e6d1b9a5c22b", "Tampon de la rivière Li", 9], ["ade6fb1cb00cd3689728a17f50ad7d6e", "Tampon du billet de 20 yuans", 9], ["debcf82a10fdfb0d122460c839d87592", "Tampon des pêcheurs", 9], ["0b3a55e79235923a659952830bd96afd", "Tampon de la colline Xianggong", 11], ["46ba6732a1d59da5c54005e0b5c69337", "Tampon du train du retour", 11], ["dbf6b19e179a562c08444b45e4577d99", "Tampon des manèges", 12], ["823578de2caa79af4cef63ee5f0f3993", "Tampon de la parade", 12], ["789369fedadbc484e72de3f59bda8ade", "Tampon du téléphérique", 13], ["3a75f893d0c7abede4ced1e8938150bd", "Tampon du Grand Bouddha", 13]];
 const DEST = [['Hong Kong', '香港'], ['Macao', '澳门'], ['Canton', '广州'], ['Shenzhen', '深圳'], ['Guilin et la rivière Li', '桂林'], ['Huangyao', '黄姚']];
 let ppSpread = 0;
 function openPass() { $('#pass').hidden = false; stopSpeak(); renderPass(); }
@@ -527,8 +529,12 @@ function renderPass() {
     Object.entries(S.pp).forEach(([h, v]) => { const pg = book.querySelector(`[data-n="${v.n}"]`); if (pg) pg.appendChild(stampEl(h, v)); });
   }
   const free = Object.keys(S.stamps).filter(h => !S.pp[h]);
-  tray.innerHTML = free.length ? '' : `<div class="empty">${Object.keys(S.stamps).length ? 'Tous tes tampons sont collés. Bravo !' : 'Touche les tampons dans les pages des lieux pour les gagner, puis fais-les glisser ici dans ton passeport.'}</div>`;
+  const toWin = STAMPS.filter(([h, , d]) => !S.stamps[h] && open(d));
+  tray.innerHTML = free.length || toWin.length ? '' : `<div class="empty">${Object.keys(S.stamps).length ? 'Tous les tampons sont collés. Bravo !' : 'Les tampons des lieux arrivent ici, jour après jour : un toucher pour les gagner, puis on les fait glisser dans le passeport.'}</div>`;
   free.forEach(h => { const im = document.createElement('img'); im.src = `img/${h}.webp`; im.alt = S.stamps[h].alt || ''; im.draggable = false; dragFrom(im, h); tray.appendChild(im); });
+  toWin.forEach(([h, alt]) => { const im = document.createElement('img'); im.src = `img/${h}.webp`; im.alt = alt; im.draggable = false; im.className = 'pp-win';
+    im.onclick = () => { S.stamps[h] = { alt, t: Date.now() }; save(); SND.stamp(); const [x, y] = centerOf(im); confetti(30, x, y); toast('Tampon gagné : ' + alt.replace(/^Tampon (du |de la |de l'|des |de )?/, '')); renderPass(); };
+    tray.appendChild(im); });
   perle();
 }
 function stampEl(h, v) {
@@ -598,8 +604,8 @@ function setView(v, html, title) {
   if (!kv.hidden) { kv.innerHTML = html; kv.scrollTop = 0; }
   if (title != null) $('#ptitle').textContent = title;
 }
-const MED = { carnet: ['#C8341F', '#D9A441'], stories: ['#2B3A67', '#D9A441'], color: ['#2F7D6B', '#D9A441'], songs: ['#D9A441', '#C8341F'] };
-const door = (k, t, src) => `<button class="ab-door" data-go="${k}"><span class="ab-med" style="--m:${MED[k][0]};--r:${MED[k][1]}"><img src="${src}" alt=""></span><b>${t}</b></button>`;
+const MED = { livre: ['#C8341F', '#D9A441'], cahier: ['#8A5A2B', '#D9A441'], stories: ['#2B3A67', '#D9A441'], pass: ['#2F6FD0', '#D9A441'], color: ['#2F7D6B', '#D9A441'], songs: ['#D9A441', '#C8341F'] };
+const door = (k, t, src, ph) => `<button class="ab-door" data-go="${k}"><span class="ab-med${ph ? ' ph' : ''}" style="--m:${MED[k][0]};--r:${MED[k][1]}"><img src="${src}" alt=""></span><b>${t}</b></button>`;
 const sealed = (day) => `<button class="ab-item locked" data-lock><span class="ab-moon lock"><b>${day}</b></span><span class="ab-lbl">Jour ${day}</span><small>${T ? esc(T.doorText(day)) : ''}</small></button>`;
 const open = day => !day || !T || T.dayOpen(day);
 const lanterns = n => `<span class="ab-lant" aria-hidden="true">${'<i></i>'.repeat(n)}</span>`;
@@ -613,12 +619,16 @@ function home() {
       <div class="ab-titlecard"><span class="ab-kicker">Hong Kong · Macao · Chine du Sud</span><h1>Le carnet de Charlie</h1></div>
       <div class="ab-count">${lanterns(3)}<span>${count}</span></div>
       <div class="ab-band">
-        ${door('carnet', 'Mon carnet', 'img/627bfa2f435e25229f1a57369e466e56.webp')}
-        ${door('stories', 'Histoire du soir', 'img/1a6e3ec341e432f8fbe1450b9930caca.webp')}
+        ${door('livre', 'Mon carnet de voyage', 'livre/a/X_cv_carnet.webp', 1)}
+        ${door('cahier', 'Xiao Long et Mamie Nainai', 'cahier/assets/couverture-hk.webp', 1)}
+        ${door('stories', 'Histoires du soir', 'img/1a6e3ec341e432f8fbe1450b9930caca.webp')}
+        ${door('pass', 'Passeport', 'livre/a/O_passeport.webp', 1)}
         ${door('color', 'Coloriage', 'img/60c2c2f5285921f841870ec5b742c5bf.webp')}
-        ${door('songs', 'Chansons', 'img/48e3c5d324be8f1c52b78c3ddab42e36.webp')}
+        ${door('songs', 'Musique', 'img/48e3c5d324be8f1c52b78c3ddab42e36.webp')}
       </div></div>`, '');
 }
+/* Les deux livres du voyage, chacun dans son cadre : le double du carnet papier, et le cahier d'aventures de Xiao Long et Mamie Nainai. */
+function openBook(k) { stopBook(); stopSong(); setView(k, `<iframe class="ab-frame" src="${k}/index.html" title=""></iframe>`, k === 'livre' ? 'Mon carnet de voyage' : 'Xiao Long et Mamie Nainai'); }
 function openCarnet() { stopSong(); P = CP; setView('carnet', '', null); go(Math.min(+(S.seen.last || 0), CP.length - 1), +(S.seen.half || 0)); }
 function stories() {
   stopBook(); stopSong();
@@ -724,7 +734,7 @@ au.addEventListener('timeupdate', () => { const i = $('.k-bar i', kv); if (i && 
 ['play', 'pause'].forEach(ev => au.addEventListener(ev, songUI));
 au.addEventListener('ended', () => { if (song + 1 < songs.length) playSong(song + 1); else { song = -1; songUI(); } });
 kv.addEventListener('click', e => {
-  const g = e.target.closest('[data-go]'); if (g) { SND.pop(); return ({ carnet: openCarnet, stories, color: colors, songs: songsView })[g.dataset.go](); }
+  const g = e.target.closest('[data-go]'); if (g) { SND.pop(); return ({ carnet: openCarnet, livre: () => openBook('livre'), cahier: () => openBook('cahier'), pass: openPass, stories, color: colors, songs: songsView })[g.dataset.go](); }
   const s = e.target.closest('[data-story]'); if (s) { SND.pop(); return openStory(+s.dataset.story); }
   const c = e.target.closest('[data-col]'); if (c) return openColor(+c.dataset.col);
   const l = e.target.closest('[data-lock]'); if (l) { l.classList.remove('wiggle'); void l.offsetWidth; l.classList.add('wiggle'); SND.miss(); return; }

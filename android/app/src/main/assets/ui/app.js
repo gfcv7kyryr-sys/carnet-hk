@@ -1561,7 +1561,7 @@ after.more = () => {
     const b = e.currentTarget;
     if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = "Sûr ? Appuyer encore pour tout effacer"; b.classList.add("red"); return; }
     $$(".kc-frame").forEach((f) => f.remove()); if ($("#kidsSub")) { $("#kidsSub").hidden = true; $("#kidsSub").innerHTML = ""; }
-    try { localStorage.removeItem("carnet-charlie-v1"); } catch {}
+    try { ["carnet-charlie-v1", "cahier-xl-page", "livre-charlie-dp"].forEach((k) => localStorage.removeItem(k)); } catch {}
     const done = () => { b.textContent = "Carnet effacé"; b.classList.remove("red"); b.disabled = true; toast("Le carnet de Charlie est à neuf"); };
     const r = indexedDB.deleteDatabase("carnet-charlie"); r.onsuccess = r.onerror = r.onblocked = done;
   });

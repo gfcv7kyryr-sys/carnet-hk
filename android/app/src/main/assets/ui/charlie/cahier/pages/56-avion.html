@@ -1,0 +1,110 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=1280,height=800"><title>Le retour en avion</title><style>
+@font-face{font-family:'Caveat Brush';src:url(../assets/fonts/caveat-brush-latin-400-normal.woff2)}
+@font-face{font-family:'Caveat';font-weight:500;src:url(../assets/fonts/caveat-latin-500-normal.woff2)}
+@font-face{font-family:'Caveat';font-weight:700;src:url(../assets/fonts/caveat-latin-700-normal.woff2)}
+@font-face{font-family:'Special Elite';src:url(../assets/fonts/special-elite-latin-400-normal.woff2)}
+@font-face{font-family:'Andika';font-weight:400;src:url(../assets/fonts/andika-latin-400-normal.woff2)}
+@font-face{font-family:'Andika';font-weight:700;src:url(../assets/fonts/andika-latin-700-normal.woff2)}
+html,body{margin:0;height:100%;background:#1b110a;overflow:hidden;touch-action:none;overscroll-behavior:none}
+#stage{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;overflow:hidden;font-family:'Caveat',cursive;font-weight:500;user-select:none;-webkit-user-select:none}
+.el{position:absolute;box-sizing:border-box}
+.el .in{position:relative;box-sizing:border-box}
+.el img{display:block;width:100%;height:100%;pointer-events:none}
+.txt{white-space:normal;overflow:visible}
+[data-act]{cursor:pointer}
+.el{transition:opacity .35s}
+.fly{transition:transform .8s cubic-bezier(.5,.1,.3,1),opacity .6s}
+.amb{position:absolute;pointer-events:none}
+#sheet,#ovl,#fixed{position:absolute;left:0;top:0;width:1280px;height:800px}
+#sheet{z-index:10}#ovl{z-index:1000;pointer-events:none}#ovl .el{pointer-events:auto}#sheet .el:not([data-act]){pointer-events:none}#fixed{z-index:900;pointer-events:none}#fixed .el{pointer-events:auto}
+#light{left:0;top:0;width:1280px;height:800px;z-index:880;
+ background:radial-gradient(ellipse 70% 60% at 14% 6%,rgba(255,238,190,.17),rgba(255,238,190,0) 70%),linear-gradient(135deg,rgba(0,0,0,0) 55%,rgba(30,10,0,.14) 100%)}
+#grain{left:0;top:0;width:1280px;height:800px;z-index:881;opacity:.08;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .25  0 0 0 0 .15  0 0 0 0 .05  0 0 0 1.4 -.25'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+/* boutons d'interface « verre » (translucides, flou d'arrière-plan) */
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.14));-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);
+ border:1px solid rgba(255,255,255,.62);box-shadow:0 6px 20px rgba(30,12,0,.32),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.18);color:#fff;
+ display:flex;align-items:center;justify-content:center;font-family:'Andika',sans-serif;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.glass.dark{background:linear-gradient(145deg,rgba(60,35,15,.48),rgba(60,35,15,.26));border-color:rgba(255,255,255,.42)}
+.pw{touch-action:none;cursor:grab}
+.pl{position:absolute;top:0}
+</style></head><body><div id="stage" class="">
+<div id="fond" class="el " data-name="Feuille de papier (page unique)" style="left:0px;top:0px;width:1280px;height:800px;z-index:0"><div class="in" style=""><img src="../assets/page.webp" draggable="false"></div></div>
+<div id="sheet">
+<div id="titre" class="el txt " data-name="Titre" style="left:108px;top:34px;width:500px;height:50px;z-index:12;font-family:'Caveat Brush';font-size:42px;color:#2B3A67;line-height:1.15;text-align:left">Le retour</div>
+<div id="photo" class="el " data-name="Photo : hublot" style="left:116px;top:96px;width:410px;height:410px;z-index:14;filter:drop-shadow(.8px 1.2px .8px rgba(35,15,4,.40)) drop-shadow(3px 4.5px 4.5px rgba(40,20,5,.30))"><div class="in" style=""><img src="../assets/j13-soir-2.webp" draggable="false"></div></div>
+<div id="coin-photo-1" class="el " data-name="Coin-photo laiton 1" style="left:110px;top:90px;width:34px;height:32.3px;z-index:16;filter:drop-shadow(.8px 1.2px .8px rgba(35,15,4,.40)) drop-shadow(3px 4.5px 4.5px rgba(40,20,5,.30))"><div class="in" style=""><img src="../assets/coin-laiton.webp" draggable="false"></div></div>
+<div id="coin-photo-2" class="el " data-name="Coin-photo laiton 2" style="left:498px;top:90px;width:34px;height:32.3px;z-index:18;filter:drop-shadow(.8px 1.2px .8px rgba(35,15,4,.40)) drop-shadow(3px 4.5px 4.5px rgba(40,20,5,.30))"><div class="in" style="transform:rotate(90deg)"><img src="../assets/coin-laiton.webp" draggable="false"></div></div>
+<div id="coin-photo-3" class="el " data-name="Coin-photo laiton 3" style="left:498px;top:478px;width:34px;height:32.3px;z-index:20;filter:drop-shadow(.8px 1.2px .8px rgba(35,15,4,.40)) drop-shadow(3px 4.5px 4.5px rgba(40,20,5,.30))"><div class="in" style="transform:rotate(180deg)"><img src="../assets/coin-laiton.webp" draggable="false"></div></div>
+<div id="coin-photo-4" class="el " data-name="Coin-photo laiton 4" style="left:110px;top:478px;width:34px;height:32.3px;z-index:22;filter:drop-shadow(.8px 1.2px .8px rgba(35,15,4,.40)) drop-shadow(3px 4.5px 4.5px rgba(40,20,5,.30))"><div class="in" style="transform:rotate(270deg)"><img src="../assets/coin-laiton.webp" draggable="false"></div></div>
+<div id="histoire" class="el txt " data-name="Récit" data-act="audio:avion" style="left:568px;top:100px;width:356px;height:380px;z-index:24;font-family:'Andika';font-size:18.6px;color:#3a2a14;line-height:27.5px;text-align:left">Dans l&#x27;avion, j&#x27;ai demandé tout bas : « Mamie, est-ce que je peux partir en France avec Charlie ? »<br>« Bien sûr, mon petit dragon. Mais tu remets toutes mes affaires dans ma valise d&#x27;abord. Et je vous enverrai des cartes postales ! »<br>Par le hublot, on la voit : la petite lueur dorée au-dessus de la baie. C&#x27;est Hong Kong qui dit au revoir.</div>
+<div id="polaroid-mamie" class="el " data-name="Mamie Nainai" style="left:940px;top:100px;width:280px;height:330.4px;z-index:28;filter:drop-shadow(.8px 1.2px .8px rgba(35,15,4,.40)) drop-shadow(3px 4.5px 4.5px rgba(40,20,5,.30))"><div class="in" style="width:100%;height:100%;transform:rotate(2deg)"><div style="position:absolute;inset:0;background:#f8f2e4;box-shadow:inset 0 0 0 1px rgba(120,90,50,.25)"></div><img src="../assets/mamie-photo.webp" style="position:absolute;left:21.0px;top:21.0px;width:238.0px;height:238.0px;object-fit:cover;box-shadow:inset 0 0 4px #000"><div style="position:absolute;left:0;right:0;top:263.0px;text-align:center;font-family:Caveat;font-size:30px;color:#2B3A67;line-height:1.1">Mamie Nainai · 奶奶</div></div></div>
+<div id="polaroid-mamie-scotch" class="el " data-name="Scotch du polaroïd" style="left:1040px;top:88px;width:80px;height:26.2px;z-index:30;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="transform:rotate(-3deg)"><img src="../assets/tape-kraft.webp" draggable="false"></div></div>
+<div id="etiquette-fin" class="el " data-name="Étiquette cartonnée" style="left:945px;top:432px;width:260px;height:137.9px;z-index:32;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="transform:rotate(-2deg)"><img src="../assets/etiquette.webp" draggable="false"></div></div>
+<div id="etiquette-fin-txt" class="el txt " data-name="Texte de l&#x27;étiquette" style="left:1025.6px;top:459.6px;width:156px;height:85.5px;z-index:34;font-family:'Caveat';font-size:28px;color:#6b3b1c;line-height:29.4px;text-align:center;font-weight:700;transform:rotate(-2deg)">À bientôt,<br>Hong Kong !</div>
+<div id="photo-aeroport" class="el " data-name="Photo : les valises à l&#x27;aéroport" style="left:140px;top:540px;width:300px;height:200px;z-index:38;filter:drop-shadow(.8px 1.2px .8px rgba(35,15,4,.40)) drop-shadow(3px 4.5px 4.5px rgba(40,20,5,.30))"><div class="in" style="width:100%;height:100%;transform:rotate(-2.5deg);background:#fbf6ea;box-shadow:inset 0 0 0 1px rgba(120,90,50,.28)"><div style="position:absolute;inset:7px;background:url(../assets/lb-377.webp) center/cover no-repeat;box-shadow:inset 0 0 6px rgba(0,0,0,.35)"></div></div></div>
+<div id="scotch-aeroport" class="el " data-name="Scotch" style="left:250px;top:528px;width:90px;height:29.5px;z-index:40;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="transform:rotate(3deg)"><img src="../assets/tape-kraft.webp" draggable="false"></div></div>
+<div id="morale" class="el " data-name="Carte : le plus beau des trésors" data-act="audio:avion" style="left:542px;top:470px;width:384px;height:296px;z-index:42;filter:drop-shadow(.8px 1.2px .8px rgba(35,15,4,.40)) drop-shadow(3px 4.5px 4.5px rgba(40,20,5,.30))"><div class="in" style="width:100%;height:100%;transform:rotate(1.2deg);background:#fbf4e2;border-radius:6px;box-shadow:0 3px 10px rgba(60,35,10,.28);background-image:linear-gradient(transparent 25px,rgba(43,58,103,.14) 25px 26px);background-size:100% 26px;background-position:0 23px"></div></div>
+<div id="scotch-morale" class="el " data-name="Scotch" style="left:684px;top:458px;width:100px;height:30.9px;z-index:44;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="transform:rotate(-4deg)"><img src="../assets/tape-fleurs.webp" draggable="false"></div></div>
+<div id="morale-titre" class="el txt " data-name="Titre de la carte" data-act="audio:avion" style="left:560px;top:482px;width:348px;height:34px;z-index:46;font-family:'Caveat Brush';font-size:27px;color:#B2342A;line-height:1.15;text-align:center;transform:rotate(1.2deg)">Le plus beau des trésors</div>
+<div id="morale-texte" class="el txt " data-name="Le plus beau des trésors" data-act="audio:avion" style="left:562px;top:520px;width:344px;height:236px;z-index:48;font-family:'Caveat';font-size:21px;color:#2B3A67;line-height:26px;text-align:left;font-weight:700;transform:rotate(1.2deg)">Puis Mamie m&#x27;a glissé à l&#x27;oreille : « Les trésors qui brillent, on peut les perdre. Mais ceux qu&#x27;on garde dans le cœur, on ne les perd jamais. »<br>Alors j&#x27;ai compris : la plus belle perle du voyage, c&#x27;était d&#x27;être ensemble. Et une mandarine, c&#x27;est toujours meilleur quand on la partage.<br>Maintenant, on rentre à la maison. Ensemble.</div>
+</div>
+<div id="light" class="amb"></div><div id="grain" class="amb"></div>
+<div id="fixed"><div id="ruban" class="el " data-name="Ruban marque-page (sommaire)" style="left:34px;top:-4px;width:46px;height:138px;z-index:900;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style=""><img src="../assets/ruban.webp" draggable="false"></div></div>
+<div id="ruban-tap" class="el " data-name="Zone tactile du ruban" data-act="go:02-sommaire" style="left:18px;top:0px;width:80px;height:150px;z-index:901;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="width:100%;height:100%"></div></div>
+<div id="coin-precedent" class="el " data-name="Coin corné bas-gauche : page précédente" data-act="go:55-denouement" style="left:0px;top:720px;width:80px;height:80px;z-index:902;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="width:100%;height:100%;background:linear-gradient(135deg,#f3e1b4 0%,#c9a468 100%);clip-path:polygon(0 0,100% 100%,0 100%)"></div></div>
+<div id="coin-suivant" class="el " data-name="Coin corné bas-droite : page suivante" data-act="go:57-fin" style="left:1200px;top:720px;width:80px;height:80px;z-index:903;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="width:100%;height:100%;background:linear-gradient(225deg,#f3e1b4 0%,#c9a468 100%);clip-path:polygon(100% 0,100% 100%,0 100%)"></div></div></div>
+<div id="ovl">
+
+</div>
+</div><script>
+const st=document.getElementById('stage');
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/800);st.style.transform='scale('+k+')';st.style.left=(innerWidth-1280*k)/2+'px';st.style.top=(innerHeight-800*k)/2+'px'}
+addEventListener('resize',fit);fit();
+const has=f=>st.classList.contains('s-'+f);
+function refresh(){
+  const n=[...st.classList].filter(c=>/^s-f\d$/.test(c)).length;
+  if(n>=7)st.classList.add('s-all');else st.classList.remove('s-all');
+  document.querySelectorAll('[data-vis]').forEach(e=>{const ok=e.dataset.vis.split('&').every(t=>{const neg=t[0]=='!';const f=neg?t.slice(1):t;return has(f)!==neg});e.style.display=ok?'':'none'});
+  document.querySelectorAll('[data-count]').forEach(e=>{e.textContent=n+' sur 7'});
+  document.querySelectorAll('[data-count2]').forEach(e=>{e.textContent=n+'/7'});
+}
+document.addEventListener('click',ev=>{
+  const a=ev.target.closest('[data-act]');if(!a)return;
+  a.dataset.act.split(';').forEach(c=>{const i=c.indexOf(':');const k=c.slice(0,i),v=c.slice(i+1);
+    if(k=='set')st.classList.add('s-'+v);else if(k=='unset')st.classList.remove('s-'+v);
+    else if(k=='toggle')st.classList.toggle('s-'+v);
+    else if(k=='go')turn(v);else if(k=='pan')pan(+v);
+    else if(k=='exclusive'){const [a1,b1]=v.split(',');st.classList.add('s-'+a1);st.classList.remove('s-'+b1)}
+    else if(k=='audio'){if(window.parent!==window){try{window.parent.postMessage({xl:'audio',id:v},'*')}catch(e){}}}
+  });refresh();ev.stopPropagation();
+});
+/* tourner de page : dans le carnet (cadre parent) la feuille glisse ; en page isolée, simple changement de page */
+function turn(dest){
+  if(window.parent!==window){try{window.parent.postMessage({xl:'go',dest:dest},'*');return}catch(e){}}
+  location.href=dest+'.html';
+}
+/* panoramique de la fenêtre de zoom (cherche et trouve), limitée à UNE page */
+function setpan(l,x){x=Math.max(+l.dataset.min,Math.min(0,x));l.dataset.x=x;l.style.left=x+'px'}
+function pan(dx){const l=document.querySelector('.pl');if(l)setpan(l,(+l.dataset.x||0)+dx)}
+document.querySelectorAll('.pw').forEach(w=>{const l=w.querySelector('.pl');setpan(l,+l.dataset.min/2);
+  let sx=0,x0=0,dr=false,mv=false;
+  w.addEventListener('pointerdown',e=>{dr=true;mv=false;sx=e.clientX;x0=+l.dataset.x});
+  w.addEventListener('pointermove',e=>{if(!dr)return;const k=st.getBoundingClientRect().width/1280,dx=(e.clientX-sx)/k;if(Math.abs(dx)>6)mv=true;if(mv)setpan(l,x0+dx)});
+  addEventListener('pointerup',()=>{dr=false});
+  w.addEventListener('click',e=>{if(mv){e.stopPropagation();e.preventDefault();mv=false}},true)});
+/* geste « tourner la page » : le glissement horizontal est envoyé au cadre parent (le carnet), qui fait pivoter la feuille */
+(function(){let sx=0,sy=0,t0=0,on=false,drag=false,swallow=false,id=0;
+  const blocked=()=>st.classList.contains('s-viewer')||st.classList.contains('s-flipped');
+  addEventListener('pointerdown',e=>{if(window.parent===window||blocked())return;on=true;drag=false;sx=e.screenX;sy=e.screenY;t0=Date.now();id=e.pointerId});
+  addEventListener('pointermove',e=>{if(!on)return;const dx=e.screenX-sx,dy=e.screenY-sy;
+    if(!drag){if(Math.abs(dx)>16&&Math.abs(dx)>Math.abs(dy)*1.3){drag=true;try{document.documentElement.setPointerCapture(id)}catch(_){ }parent.postMessage({xl:'drag',phase:'start'},'*')}else return}
+    parent.postMessage({xl:'drag',phase:'move',dx:dx},'*')});
+  const end=e=>{if(!on)return;on=false;if(drag){swallow=true;setTimeout(()=>{swallow=false},60);parent.postMessage({xl:'drag',phase:'end',dx:e.screenX-sx,dt:Date.now()-t0},'*')}};
+  addEventListener('pointerup',end);addEventListener('pointercancel',end);
+  addEventListener('keydown',e=>{if(window.parent!==window&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))parent.postMessage({xl:'key',k:e.key},'*')});
+  addEventListener('click',ev=>{if(swallow){ev.stopPropagation();ev.preventDefault()}},true);
+})();
+const q=new URLSearchParams(location.search).get('s');if(q)q.split(',').forEach(f=>st.classList.add('s-'+f));
+refresh();
+</script></body></html>

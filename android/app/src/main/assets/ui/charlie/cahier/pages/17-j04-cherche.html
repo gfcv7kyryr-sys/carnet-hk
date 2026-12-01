@@ -1,0 +1,167 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=1280,height=800"><title>Jour 4 · cherche et trouve</title><style>
+@font-face{font-family:'Caveat Brush';src:url(../assets/fonts/caveat-brush-latin-400-normal.woff2)}
+@font-face{font-family:'Caveat';font-weight:500;src:url(../assets/fonts/caveat-latin-500-normal.woff2)}
+@font-face{font-family:'Caveat';font-weight:700;src:url(../assets/fonts/caveat-latin-700-normal.woff2)}
+@font-face{font-family:'Special Elite';src:url(../assets/fonts/special-elite-latin-400-normal.woff2)}
+@font-face{font-family:'Andika';font-weight:400;src:url(../assets/fonts/andika-latin-400-normal.woff2)}
+@font-face{font-family:'Andika';font-weight:700;src:url(../assets/fonts/andika-latin-700-normal.woff2)}
+html,body{margin:0;height:100%;background:#1b110a;overflow:hidden;touch-action:none;overscroll-behavior:none}
+#stage{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;overflow:hidden;font-family:'Caveat',cursive;font-weight:500;user-select:none;-webkit-user-select:none}
+.el{position:absolute;box-sizing:border-box}
+.el .in{position:relative;box-sizing:border-box}
+.el img{display:block;width:100%;height:100%;pointer-events:none}
+.txt{white-space:normal;overflow:visible}
+[data-act]{cursor:pointer}
+.el{transition:opacity .35s}
+.fly{transition:transform .8s cubic-bezier(.5,.1,.3,1),opacity .6s}
+.amb{position:absolute;pointer-events:none}
+#sheet,#ovl,#fixed{position:absolute;left:0;top:0;width:1280px;height:800px}
+#sheet{z-index:10}#ovl{z-index:1000;pointer-events:none}#ovl .el{pointer-events:auto}#sheet .el:not([data-act]){pointer-events:none}#fixed{z-index:900;pointer-events:none}#fixed .el{pointer-events:auto}
+#light{left:0;top:0;width:1280px;height:800px;z-index:880;
+ background:radial-gradient(ellipse 70% 60% at 14% 6%,rgba(255,238,190,.17),rgba(255,238,190,0) 70%),linear-gradient(135deg,rgba(0,0,0,0) 55%,rgba(30,10,0,.14) 100%)}
+#grain{left:0;top:0;width:1280px;height:800px;z-index:881;opacity:.08;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .25  0 0 0 0 .15  0 0 0 0 .05  0 0 0 1.4 -.25'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+/* boutons d'interface « verre » (translucides, flou d'arrière-plan) */
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.14));-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);
+ border:1px solid rgba(255,255,255,.62);box-shadow:0 6px 20px rgba(30,12,0,.32),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.18);color:#fff;
+ display:flex;align-items:center;justify-content:center;font-family:'Andika',sans-serif;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.glass.dark{background:linear-gradient(145deg,rgba(60,35,15,.48),rgba(60,35,15,.26));border-color:rgba(255,255,255,.42)}
+.pw{touch-action:none;cursor:grab}
+.pl{position:absolute;top:0}
+</style></head><body><div id="stage" class="">
+<div id="fond" class="el " data-name="Feuille de papier (page unique)" style="left:0px;top:0px;width:1280px;height:800px;z-index:0"><div class="in" style=""><img src="../assets/page.webp" draggable="false"></div></div>
+<div id="sheet">
+<div id="titre" class="el txt " data-name="Titre" style="left:102px;top:30px;width:520px;height:48px;z-index:12;font-family:'Caveat Brush';font-size:42px;color:#2B3A67;line-height:1.15;text-align:left">Cherche et trouve</div>
+<div id="lieu" class="el txt " data-name="Lieu" style="left:104px;top:82px;width:700px;height:36px;z-index:14;font-family:'Caveat';font-size:27px;color:#6b3b1c;line-height:1.15;text-align:left;font-weight:700">Sur la place du Sénat</div>
+<div id="scene" class="el " data-name="Scène cherche-et-trouve (image entière)" data-act="set:viewer" style="left:64px;top:128px;width:840px;height:560px;z-index:16;filter:drop-shadow(.8px 1.2px .8px rgba(35,15,4,.40)) drop-shadow(3px 4.5px 4.5px rgba(40,20,5,.30))"><div class="in" style=""><img src="../assets/j04-cherche-1.webp" draggable="false"></div></div>
+<div id="coin-photo-1" class="el " data-name="Coin-photo laiton 1" style="left:58px;top:122px;width:34px;height:32.3px;z-index:18;filter:drop-shadow(.8px 1.2px .8px rgba(35,15,4,.40)) drop-shadow(3px 4.5px 4.5px rgba(40,20,5,.30))"><div class="in" style=""><img src="../assets/coin-laiton.webp" draggable="false"></div></div>
+<div id="coin-photo-2" class="el " data-name="Coin-photo laiton 2" style="left:876px;top:122px;width:34px;height:32.3px;z-index:20;filter:drop-shadow(.8px 1.2px .8px rgba(35,15,4,.40)) drop-shadow(3px 4.5px 4.5px rgba(40,20,5,.30))"><div class="in" style="transform:rotate(90deg)"><img src="../assets/coin-laiton.webp" draggable="false"></div></div>
+<div id="coin-photo-3" class="el " data-name="Coin-photo laiton 3" style="left:876px;top:660px;width:34px;height:32.3px;z-index:22;filter:drop-shadow(.8px 1.2px .8px rgba(35,15,4,.40)) drop-shadow(3px 4.5px 4.5px rgba(40,20,5,.30))"><div class="in" style="transform:rotate(180deg)"><img src="../assets/coin-laiton.webp" draggable="false"></div></div>
+<div id="coin-photo-4" class="el " data-name="Coin-photo laiton 4" style="left:58px;top:660px;width:34px;height:32.3px;z-index:24;filter:drop-shadow(.8px 1.2px .8px rgba(35,15,4,.40)) drop-shadow(3px 4.5px 4.5px rgba(40,20,5,.30))"><div class="in" style="transform:rotate(270deg)"><img src="../assets/coin-laiton.webp" draggable="false"></div></div>
+<div id="intro" class="el txt " data-name="Texte d&#x27;introduction" style="left:70px;top:704px;width:640px;height:64px;z-index:40;font-family:'Caveat';font-size:24px;color:#2B3A67;line-height:27px;text-align:left">Mamie a goûté toutes les tartelettes de la place… et elle a semé ses affaires partout !</div>
+<div id="feuille" class="el " data-name="Feuille de liste" style="left:940px;top:112px;width:294px;height:430.5px;z-index:44;filter:drop-shadow(.8px 1.2px .8px rgba(35,15,4,.40)) drop-shadow(3px 4.5px 4.5px rgba(40,20,5,.30))"><div class="in" style="transform:rotate(0.6deg)"><img src="../assets/feuille.webp" draggable="false"></div></div>
+<div id="scotch-feuille" class="el " data-name="Scotch" style="left:1030px;top:106px;width:120px;height:39.4px;z-index:46;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="transform:rotate(-2deg)"><img src="../assets/tape-jaune.webp" draggable="false"></div></div>
+<div id="liste-titre" class="el txt " data-name="Titre de la liste" style="left:972px;top:134px;width:230px;height:36px;z-index:48;font-family:'Caveat Brush';font-size:28px;color:#2B3A67;line-height:1.15;text-align:left">À retrouver</div>
+<div id="rang-0" class="el " data-name="Rangée 1 (touche = cocher)" data-act="toggle:f0" style="left:956px;top:176px;width:268px;height:52px;z-index:50"><div class="in" style="width:100%;height:100%"></div></div>
+<div id="miniature-0" class="el " data-name="Miniature 1" style="left:960px;top:182px;width:40px;height:40px;z-index:52"><div class="in" style="width:100%;height:100%;background:url(../assets/j04-cherche-3.webp) -0px 0/280px 40px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(90,60,30,.4)"></div></div>
+<div id="libelle-0" class="el txt " data-name="Libellé 1" style="left:1008px;top:182px;width:168px;height:40px;z-index:54;font-family:'Caveat';font-size:18.5px;color:#2B3A67;line-height:19px;text-align:left;font-weight:700;display:flex;align-items:center">3 empreintes dorées</div>
+<div id="case-0" class="el " data-name="Case à cocher 1" style="left:1184px;top:187px;width:30px;height:30px;z-index:56"><div class="in" style="width:100%;height:100%;border:2.5px solid rgba(43,58,103,.75);border-radius:5px"></div></div>
+<div id="coche-0" class="el " data-name="Coche 1" data-vis="f0" style="left:1180px;top:182px;width:38px;height:38px;z-index:58"><div class="in" style="width:100%;height:100%"><svg viewBox="0 0 34 34" width="38" height="38"><path d="M5 18 L14 27 L30 5" stroke="#B2342A" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div id="rang-1" class="el " data-name="Rangée 2 (touche = cocher)" data-act="toggle:f1" style="left:956px;top:228px;width:268px;height:52px;z-index:60"><div class="in" style="width:100%;height:100%"></div></div>
+<div id="miniature-1" class="el " data-name="Miniature 2" style="left:960px;top:234px;width:40px;height:40px;z-index:62"><div class="in" style="width:100%;height:100%;background:url(../assets/j04-cherche-3.webp) -40px 0/280px 40px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(90,60,30,.4)"></div></div>
+<div id="libelle-1" class="el txt " data-name="Libellé 2" style="left:1008px;top:234px;width:168px;height:40px;z-index:64;font-family:'Caveat';font-size:18.5px;color:#2B3A67;line-height:19px;text-align:left;font-weight:700;display:flex;align-items:center">L&#x27;épluchure en spirale</div>
+<div id="case-1" class="el " data-name="Case à cocher 2" style="left:1184px;top:239px;width:30px;height:30px;z-index:66"><div class="in" style="width:100%;height:100%;border:2.5px solid rgba(43,58,103,.75);border-radius:5px"></div></div>
+<div id="coche-1" class="el " data-name="Coche 2" data-vis="f1" style="left:1180px;top:234px;width:38px;height:38px;z-index:68"><div class="in" style="width:100%;height:100%"><svg viewBox="0 0 34 34" width="38" height="38"><path d="M5 18 L14 27 L30 5" stroke="#B2342A" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div id="rang-2" class="el " data-name="Rangée 3 (touche = cocher)" data-act="toggle:f2" style="left:956px;top:280px;width:268px;height:52px;z-index:70"><div class="in" style="width:100%;height:100%"></div></div>
+<div id="miniature-2" class="el " data-name="Miniature 3" style="left:960px;top:286px;width:40px;height:40px;z-index:72"><div class="in" style="width:100%;height:100%;background:url(../assets/j04-cherche-3.webp) -80px 0/280px 40px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(90,60,30,.4)"></div></div>
+<div id="libelle-2" class="el txt " data-name="Libellé 3" style="left:1008px;top:286px;width:168px;height:40px;z-index:74;font-family:'Caveat';font-size:18.5px;color:#2B3A67;line-height:19px;text-align:left;font-weight:700;display:flex;align-items:center">L&#x27;ombrelle de Mamie</div>
+<div id="case-2" class="el " data-name="Case à cocher 3" style="left:1184px;top:291px;width:30px;height:30px;z-index:76"><div class="in" style="width:100%;height:100%;border:2.5px solid rgba(43,58,103,.75);border-radius:5px"></div></div>
+<div id="coche-2" class="el " data-name="Coche 3" data-vis="f2" style="left:1180px;top:286px;width:38px;height:38px;z-index:78"><div class="in" style="width:100%;height:100%"><svg viewBox="0 0 34 34" width="38" height="38"><path d="M5 18 L14 27 L30 5" stroke="#B2342A" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div id="rang-3" class="el " data-name="Rangée 4 (touche = cocher)" data-act="toggle:f3" style="left:956px;top:332px;width:268px;height:52px;z-index:80"><div class="in" style="width:100%;height:100%"></div></div>
+<div id="miniature-3" class="el " data-name="Miniature 4" style="left:960px;top:338px;width:40px;height:40px;z-index:82"><div class="in" style="width:100%;height:100%;background:url(../assets/j04-cherche-3.webp) -120px 0/280px 40px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(90,60,30,.4)"></div></div>
+<div id="libelle-3" class="el txt " data-name="Libellé 4" style="left:1008px;top:338px;width:168px;height:40px;z-index:84;font-family:'Caveat';font-size:18.5px;color:#2B3A67;line-height:19px;text-align:left;font-weight:700;display:flex;align-items:center">La lanterne poisson</div>
+<div id="case-3" class="el " data-name="Case à cocher 4" style="left:1184px;top:343px;width:30px;height:30px;z-index:86"><div class="in" style="width:100%;height:100%;border:2.5px solid rgba(43,58,103,.75);border-radius:5px"></div></div>
+<div id="coche-3" class="el " data-name="Coche 4" data-vis="f3" style="left:1180px;top:338px;width:38px;height:38px;z-index:88"><div class="in" style="width:100%;height:100%"><svg viewBox="0 0 34 34" width="38" height="38"><path d="M5 18 L14 27 L30 5" stroke="#B2342A" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div id="rang-4" class="el " data-name="Rangée 5 (touche = cocher)" data-act="toggle:f4" style="left:956px;top:384px;width:268px;height:52px;z-index:90"><div class="in" style="width:100%;height:100%"></div></div>
+<div id="miniature-4" class="el " data-name="Miniature 5" style="left:960px;top:390px;width:40px;height:40px;z-index:92"><div class="in" style="width:100%;height:100%;background:url(../assets/j04-cherche-3.webp) -160px 0/280px 40px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(90,60,30,.4)"></div></div>
+<div id="libelle-4" class="el txt " data-name="Libellé 5" style="left:1008px;top:390px;width:168px;height:40px;z-index:94;font-family:'Caveat';font-size:18.5px;color:#2B3A67;line-height:19px;text-align:left;font-weight:700;display:flex;align-items:center">La tartelette à la bougie</div>
+<div id="case-4" class="el " data-name="Case à cocher 5" style="left:1184px;top:395px;width:30px;height:30px;z-index:96"><div class="in" style="width:100%;height:100%;border:2.5px solid rgba(43,58,103,.75);border-radius:5px"></div></div>
+<div id="coche-4" class="el " data-name="Coche 5" data-vis="f4" style="left:1180px;top:390px;width:38px;height:38px;z-index:98"><div class="in" style="width:100%;height:100%"><svg viewBox="0 0 34 34" width="38" height="38"><path d="M5 18 L14 27 L30 5" stroke="#B2342A" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div id="rang-5" class="el " data-name="Rangée 6 (touche = cocher)" data-act="toggle:f5" style="left:956px;top:436px;width:268px;height:52px;z-index:100"><div class="in" style="width:100%;height:100%"></div></div>
+<div id="miniature-5" class="el " data-name="Miniature 6" style="left:960px;top:442px;width:40px;height:40px;z-index:102"><div class="in" style="width:100%;height:100%;background:url(../assets/j04-cherche-3.webp) -200px 0/280px 40px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(90,60,30,.4)"></div></div>
+<div id="libelle-5" class="el txt " data-name="Libellé 6" style="left:1008px;top:442px;width:168px;height:40px;z-index:104;font-family:'Caveat';font-size:18.5px;color:#2B3A67;line-height:19px;text-align:left;font-weight:700;display:flex;align-items:center">Le pigeon à la couronne</div>
+<div id="case-5" class="el " data-name="Case à cocher 6" style="left:1184px;top:447px;width:30px;height:30px;z-index:106"><div class="in" style="width:100%;height:100%;border:2.5px solid rgba(43,58,103,.75);border-radius:5px"></div></div>
+<div id="coche-5" class="el " data-name="Coche 6" data-vis="f5" style="left:1180px;top:442px;width:38px;height:38px;z-index:108"><div class="in" style="width:100%;height:100%"><svg viewBox="0 0 34 34" width="38" height="38"><path d="M5 18 L14 27 L30 5" stroke="#B2342A" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div id="rang-6" class="el " data-name="Rangée 7 (touche = cocher)" data-act="toggle:f6" style="left:956px;top:488px;width:268px;height:52px;z-index:110"><div class="in" style="width:100%;height:100%"></div></div>
+<div id="miniature-6" class="el " data-name="Miniature 7" style="left:960px;top:494px;width:40px;height:40px;z-index:112"><div class="in" style="width:100%;height:100%;background:url(../assets/j04-cherche-3.webp) -240px 0/280px 40px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(90,60,30,.4)"></div></div>
+<div id="libelle-6" class="el txt " data-name="Libellé 7" style="left:1008px;top:494px;width:168px;height:40px;z-index:114;font-family:'Caveat';font-size:18.5px;color:#2B3A67;line-height:19px;text-align:left;font-weight:700;display:flex;align-items:center">Xiao Long qui se cache</div>
+<div id="case-6" class="el " data-name="Case à cocher 7" style="left:1184px;top:499px;width:30px;height:30px;z-index:116"><div class="in" style="width:100%;height:100%;border:2.5px solid rgba(43,58,103,.75);border-radius:5px"></div></div>
+<div id="coche-6" class="el " data-name="Coche 7" data-vis="f6" style="left:1180px;top:494px;width:38px;height:38px;z-index:118"><div class="in" style="width:100%;height:100%"><svg viewBox="0 0 34 34" width="38" height="38"><path d="M5 18 L14 27 L30 5" stroke="#B2342A" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div id="compteur" class="el txt " data-name="Compteur" style="left:950px;top:580px;width:170px;height:36px;z-index:120;font-family:'Caveat Brush';font-size:30px;color:#2B3A67;line-height:1.15;text-align:left"><span data-count>0 sur 7</span></div>
+<div id="bravo" class="el txt " data-name="Message final" data-vis="all" style="left:950px;top:620px;width:150px;height:70px;z-index:122;font-family:'Caveat Brush';font-size:27px;color:#B2342A;line-height:29px;text-align:left">Tout est trouvé !</div>
+<div id="xl" class="el " data-name="Xiao Long à la loupe" style="left:1109.2px;top:616px;width:113.5px;height:150px;z-index:124;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style=""><img src="../assets/lb-004.webp" draggable="false"></div></div>
+<div id="anneau-0" class="el " data-name="Anneau doré 1 (trouvé)" data-vis="f0" style="left:133.8px;top:584.2px;width:81.6px;height:81.6px;z-index:300"><div class="in" style="width:100%;height:100%;border-radius:50%;border:3.5px solid rgba(255,225,110,.95);box-shadow:0 0 12px 3px rgba(255,210,80,.8),inset 0 0 8px rgba(255,210,80,.6);pointer-events:none"></div></div>
+<div id="anneau-1" class="el " data-name="Anneau doré 2 (trouvé)" data-vis="f1" style="left:759.1px;top:607.6px;width:54.2px;height:54.2px;z-index:301"><div class="in" style="width:100%;height:100%;border-radius:50%;border:3.5px solid rgba(255,225,110,.95);box-shadow:0 0 12px 3px rgba(255,210,80,.8),inset 0 0 8px rgba(255,210,80,.6);pointer-events:none"></div></div>
+<div id="anneau-2" class="el " data-name="Anneau doré 3 (trouvé)" data-vis="f2" style="left:64.4px;top:440.7px;width:115.4px;height:115.4px;z-index:302"><div class="in" style="width:100%;height:100%;border-radius:50%;border:3.5px solid rgba(255,225,110,.95);box-shadow:0 0 12px 3px rgba(255,210,80,.8),inset 0 0 8px rgba(255,210,80,.6);pointer-events:none"></div></div>
+<div id="anneau-3" class="el " data-name="Anneau doré 4 (trouvé)" data-vis="f3" style="left:657.1px;top:248.1px;width:61.2px;height:61.2px;z-index:303"><div class="in" style="width:100%;height:100%;border-radius:50%;border:3.5px solid rgba(255,225,110,.95);box-shadow:0 0 12px 3px rgba(255,210,80,.8),inset 0 0 8px rgba(255,210,80,.6);pointer-events:none"></div></div>
+<div id="anneau-4" class="el " data-name="Anneau doré 5 (trouvé)" data-vis="f4" style="left:830.9px;top:224.7px;width:53px;height:53px;z-index:304"><div class="in" style="width:100%;height:100%;border-radius:50%;border:3.5px solid rgba(255,225,110,.95);box-shadow:0 0 12px 3px rgba(255,210,80,.8),inset 0 0 8px rgba(255,210,80,.6);pointer-events:none"></div></div>
+<div id="anneau-5" class="el " data-name="Anneau doré 6 (trouvé)" data-vis="f5" style="left:815.9px;top:516.6px;width:61.2px;height:61.2px;z-index:305"><div class="in" style="width:100%;height:100%;border-radius:50%;border:3.5px solid rgba(255,225,110,.95);box-shadow:0 0 12px 3px rgba(255,210,80,.8),inset 0 0 8px rgba(255,210,80,.6);pointer-events:none"></div></div>
+<div id="anneau-6" class="el " data-name="Anneau doré 7 (trouvé)" data-vis="f6" style="left:109.2px;top:173.7px;width:54.2px;height:54.2px;z-index:306"><div class="in" style="width:100%;height:100%;border-radius:50%;border:3.5px solid rgba(255,225,110,.95);box-shadow:0 0 12px 3px rgba(255,210,80,.8),inset 0 0 8px rgba(255,210,80,.6);pointer-events:none"></div></div>
+<div id="btn-plein" class="el glass dark rd" data-name="Bouton verre : plein écran" data-act="set:viewer" style="left:716px;top:706px;width:188px;height:54px;z-index:310"><div class="in" style="width:100%;height:100%"><div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:18px">Plein écran</span></div></div></div>
+</div>
+<div id="light" class="amb"></div><div id="grain" class="amb"></div>
+<div id="fixed"><div id="ruban" class="el " data-name="Ruban marque-page (sommaire)" style="left:34px;top:-4px;width:46px;height:138px;z-index:900;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style=""><img src="../assets/ruban.webp" draggable="false"></div></div>
+<div id="ruban-tap" class="el " data-name="Zone tactile du ruban" data-act="go:02-sommaire" style="left:18px;top:0px;width:80px;height:150px;z-index:901;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="width:100%;height:100%"></div></div>
+<div id="coin-precedent" class="el " data-name="Coin corné bas-gauche : page précédente" data-act="go:16-j04-matin" style="left:0px;top:720px;width:80px;height:80px;z-index:902;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="width:100%;height:100%;background:linear-gradient(135deg,#f3e1b4 0%,#c9a468 100%);clip-path:polygon(0 0,100% 100%,0 100%)"></div></div>
+<div id="coin-suivant" class="el " data-name="Coin corné bas-droite : page suivante" data-act="go:18-j04-souvenirs" style="left:1200px;top:720px;width:80px;height:80px;z-index:903;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="width:100%;height:100%;background:linear-gradient(225deg,#f3e1b4 0%,#c9a468 100%);clip-path:polygon(100% 0,100% 100%,0 100%)"></div></div></div>
+<div id="ovl">
+<div id="voile" class="el " data-name="Voile sombre (plein écran)" data-act="unset:viewer" data-vis="viewer" style="left:0px;top:0px;width:1280px;height:800px;z-index:1050"><div class="in" style="width:100%;height:100%;background:rgba(14,9,6,.96)"></div></div>
+<div id="plein" class="el " data-name="Scène en plein écran" data-vis="viewer" style="left:64px;top:16px;width:1152px;height:768px;z-index:1100"><div class="in" style=""><img src="../assets/j04-cherche-1.webp" draggable="false"></div></div>
+<div id="zone-0" class="el " data-name="Zone tactile « 3 empreintes dorées »" data-act="set:f0" data-vis="viewer" style="left:159.8px;top:641.6px;width:111.8px;height:111.8px;z-index:1110"><div class="in" style="width:100%;height:100%;border-radius:50%"></div></div>
+<div id="zone-1" class="el " data-name="Zone tactile « l&#x27;épluchure en spirale »" data-act="set:f1" data-vis="viewer" style="left:1016.5px;top:673px;width:76px;height:76px;z-index:1111"><div class="in" style="width:100%;height:100%;border-radius:50%"></div></div>
+<div id="zone-2" class="el " data-name="Zone tactile « l&#x27;ombrelle de Mamie »" data-act="set:f2" data-vis="viewer" style="left:64.6px;top:444.8px;width:158.3px;height:158.3px;z-index:1112"><div class="in" style="width:100%;height:100%;border-radius:50%"></div></div>
+<div id="zone-3" class="el " data-name="Zone tactile « la lanterne poisson »" data-act="set:f3" data-vis="viewer" style="left:877.4px;top:180.7px;width:83.9px;height:83.9px;z-index:1113"><div class="in" style="width:100%;height:100%;border-radius:50%"></div></div>
+<div id="zone-4" class="el " data-name="Zone tactile « la tartelette à la bougie »" data-act="set:f4" data-vis="viewer" style="left:1114.1px;top:147px;width:76px;height:76px;z-index:1114"><div class="in" style="width:100%;height:100%;border-radius:50%"></div></div>
+<div id="zone-5" class="el " data-name="Zone tactile « le pigeon à la couronne »" data-act="set:f5" data-vis="viewer" style="left:1095.2px;top:548.9px;width:83.9px;height:83.9px;z-index:1115"><div class="in" style="width:100%;height:100%;border-radius:50%"></div></div>
+<div id="zone-6" class="el " data-name="Zone tactile « Xiao Long qui se cache »" data-act="set:f6" data-vis="viewer" style="left:125.1px;top:77.9px;width:76px;height:76px;z-index:1116"><div class="in" style="width:100%;height:100%;border-radius:50%"></div></div>
+<div id="anneau-plein-0" class="el " data-name="Anneau doré 1 (plein écran)" data-vis="viewer&f0" style="left:159.8px;top:641.6px;width:111.8px;height:111.8px;z-index:1130"><div class="in" style="width:100%;height:100%;border-radius:50%;border:4px solid rgba(255,225,110,.95);box-shadow:0 0 14px 3px rgba(255,210,80,.8),inset 0 0 10px rgba(255,210,80,.6);pointer-events:none"></div></div>
+<div id="anneau-plein-1" class="el " data-name="Anneau doré 2 (plein écran)" data-vis="viewer&f1" style="left:1016.5px;top:673px;width:76px;height:76px;z-index:1131"><div class="in" style="width:100%;height:100%;border-radius:50%;border:4px solid rgba(255,225,110,.95);box-shadow:0 0 14px 3px rgba(255,210,80,.8),inset 0 0 10px rgba(255,210,80,.6);pointer-events:none"></div></div>
+<div id="anneau-plein-2" class="el " data-name="Anneau doré 3 (plein écran)" data-vis="viewer&f2" style="left:64.6px;top:444.8px;width:158.3px;height:158.3px;z-index:1132"><div class="in" style="width:100%;height:100%;border-radius:50%;border:4px solid rgba(255,225,110,.95);box-shadow:0 0 14px 3px rgba(255,210,80,.8),inset 0 0 10px rgba(255,210,80,.6);pointer-events:none"></div></div>
+<div id="anneau-plein-3" class="el " data-name="Anneau doré 4 (plein écran)" data-vis="viewer&f3" style="left:877.4px;top:180.7px;width:83.9px;height:83.9px;z-index:1133"><div class="in" style="width:100%;height:100%;border-radius:50%;border:4px solid rgba(255,225,110,.95);box-shadow:0 0 14px 3px rgba(255,210,80,.8),inset 0 0 10px rgba(255,210,80,.6);pointer-events:none"></div></div>
+<div id="anneau-plein-4" class="el " data-name="Anneau doré 5 (plein écran)" data-vis="viewer&f4" style="left:1114.1px;top:147px;width:76px;height:76px;z-index:1134"><div class="in" style="width:100%;height:100%;border-radius:50%;border:4px solid rgba(255,225,110,.95);box-shadow:0 0 14px 3px rgba(255,210,80,.8),inset 0 0 10px rgba(255,210,80,.6);pointer-events:none"></div></div>
+<div id="anneau-plein-5" class="el " data-name="Anneau doré 6 (plein écran)" data-vis="viewer&f5" style="left:1095.2px;top:548.9px;width:83.9px;height:83.9px;z-index:1135"><div class="in" style="width:100%;height:100%;border-radius:50%;border:4px solid rgba(255,225,110,.95);box-shadow:0 0 14px 3px rgba(255,210,80,.8),inset 0 0 10px rgba(255,210,80,.6);pointer-events:none"></div></div>
+<div id="anneau-plein-6" class="el " data-name="Anneau doré 7 (plein écran)" data-vis="viewer&f6" style="left:125.1px;top:77.9px;width:76px;height:76px;z-index:1136"><div class="in" style="width:100%;height:100%;border-radius:50%;border:4px solid rgba(255,225,110,.95);box-shadow:0 0 14px 3px rgba(255,210,80,.8),inset 0 0 10px rgba(255,210,80,.6);pointer-events:none"></div></div>
+<div id="btn-fermer" class="el glass rd" data-name="Bouton verre : fermer" data-act="unset:viewer" data-vis="viewer" style="left:8px;top:22px;width:48px;height:48px;z-index:1200"><div class="in" style="width:100%;height:100%"><div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 5 L19 19 M19 5 L5 19" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></div></div></div>
+<div id="btn-compteur" class="el glass rd" data-name="Pastille verre : compteur" data-vis="viewer" style="left:1224px;top:22px;width:48px;height:48px;z-index:1200"><div class="in" style="width:100%;height:100%"><div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:8px"><span data-count2 style="font-size:15px">0/7</span></div></div></div>
+</div>
+</div><script>
+const st=document.getElementById('stage');
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/800);st.style.transform='scale('+k+')';st.style.left=(innerWidth-1280*k)/2+'px';st.style.top=(innerHeight-800*k)/2+'px'}
+addEventListener('resize',fit);fit();
+const has=f=>st.classList.contains('s-'+f);
+function refresh(){
+  const n=[...st.classList].filter(c=>/^s-f\d$/.test(c)).length;
+  if(n>=7)st.classList.add('s-all');else st.classList.remove('s-all');
+  document.querySelectorAll('[data-vis]').forEach(e=>{const ok=e.dataset.vis.split('&').every(t=>{const neg=t[0]=='!';const f=neg?t.slice(1):t;return has(f)!==neg});e.style.display=ok?'':'none'});
+  document.querySelectorAll('[data-count]').forEach(e=>{e.textContent=n+' sur 7'});
+  document.querySelectorAll('[data-count2]').forEach(e=>{e.textContent=n+'/7'});
+}
+document.addEventListener('click',ev=>{
+  const a=ev.target.closest('[data-act]');if(!a)return;
+  a.dataset.act.split(';').forEach(c=>{const i=c.indexOf(':');const k=c.slice(0,i),v=c.slice(i+1);
+    if(k=='set')st.classList.add('s-'+v);else if(k=='unset')st.classList.remove('s-'+v);
+    else if(k=='toggle')st.classList.toggle('s-'+v);
+    else if(k=='go')turn(v);else if(k=='pan')pan(+v);
+    else if(k=='exclusive'){const [a1,b1]=v.split(',');st.classList.add('s-'+a1);st.classList.remove('s-'+b1)}
+    else if(k=='audio'){if(window.parent!==window){try{window.parent.postMessage({xl:'audio',id:v},'*')}catch(e){}}}
+  });refresh();ev.stopPropagation();
+});
+/* tourner de page : dans le carnet (cadre parent) la feuille glisse ; en page isolée, simple changement de page */
+function turn(dest){
+  if(window.parent!==window){try{window.parent.postMessage({xl:'go',dest:dest},'*');return}catch(e){}}
+  location.href=dest+'.html';
+}
+/* panoramique de la fenêtre de zoom (cherche et trouve), limitée à UNE page */
+function setpan(l,x){x=Math.max(+l.dataset.min,Math.min(0,x));l.dataset.x=x;l.style.left=x+'px'}
+function pan(dx){const l=document.querySelector('.pl');if(l)setpan(l,(+l.dataset.x||0)+dx)}
+document.querySelectorAll('.pw').forEach(w=>{const l=w.querySelector('.pl');setpan(l,+l.dataset.min/2);
+  let sx=0,x0=0,dr=false,mv=false;
+  w.addEventListener('pointerdown',e=>{dr=true;mv=false;sx=e.clientX;x0=+l.dataset.x});
+  w.addEventListener('pointermove',e=>{if(!dr)return;const k=st.getBoundingClientRect().width/1280,dx=(e.clientX-sx)/k;if(Math.abs(dx)>6)mv=true;if(mv)setpan(l,x0+dx)});
+  addEventListener('pointerup',()=>{dr=false});
+  w.addEventListener('click',e=>{if(mv){e.stopPropagation();e.preventDefault();mv=false}},true)});
+/* geste « tourner la page » : le glissement horizontal est envoyé au cadre parent (le carnet), qui fait pivoter la feuille */
+(function(){let sx=0,sy=0,t0=0,on=false,drag=false,swallow=false,id=0;
+  const blocked=()=>st.classList.contains('s-viewer')||st.classList.contains('s-flipped');
+  addEventListener('pointerdown',e=>{if(window.parent===window||blocked())return;on=true;drag=false;sx=e.screenX;sy=e.screenY;t0=Date.now();id=e.pointerId});
+  addEventListener('pointermove',e=>{if(!on)return;const dx=e.screenX-sx,dy=e.screenY-sy;
+    if(!drag){if(Math.abs(dx)>16&&Math.abs(dx)>Math.abs(dy)*1.3){drag=true;try{document.documentElement.setPointerCapture(id)}catch(_){ }parent.postMessage({xl:'drag',phase:'start'},'*')}else return}
+    parent.postMessage({xl:'drag',phase:'move',dx:dx},'*')});
+  const end=e=>{if(!on)return;on=false;if(drag){swallow=true;setTimeout(()=>{swallow=false},60);parent.postMessage({xl:'drag',phase:'end',dx:e.screenX-sx,dt:Date.now()-t0},'*')}};
+  addEventListener('pointerup',end);addEventListener('pointercancel',end);
+  addEventListener('keydown',e=>{if(window.parent!==window&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))parent.postMessage({xl:'key',k:e.key},'*')});
+  addEventListener('click',ev=>{if(swallow){ev.stopPropagation();ev.preventDefault()}},true);
+})();
+const q=new URLSearchParams(location.search).get('s');if(q)q.split(',').forEach(f=>st.classList.add('s-'+f));
+refresh();
+</script></body></html>

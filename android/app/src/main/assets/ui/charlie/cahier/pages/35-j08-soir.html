@@ -1,0 +1,134 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=1280,height=800"><title>Jour 8 · soir</title><style>
+@font-face{font-family:'Caveat Brush';src:url(../assets/fonts/caveat-brush-latin-400-normal.woff2)}
+@font-face{font-family:'Caveat';font-weight:500;src:url(../assets/fonts/caveat-latin-500-normal.woff2)}
+@font-face{font-family:'Caveat';font-weight:700;src:url(../assets/fonts/caveat-latin-700-normal.woff2)}
+@font-face{font-family:'Special Elite';src:url(../assets/fonts/special-elite-latin-400-normal.woff2)}
+@font-face{font-family:'Andika';font-weight:400;src:url(../assets/fonts/andika-latin-400-normal.woff2)}
+@font-face{font-family:'Andika';font-weight:700;src:url(../assets/fonts/andika-latin-700-normal.woff2)}
+html,body{margin:0;height:100%;background:#1b110a;overflow:hidden;touch-action:none;overscroll-behavior:none}
+#stage{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;overflow:hidden;font-family:'Caveat',cursive;font-weight:500;user-select:none;-webkit-user-select:none}
+.el{position:absolute;box-sizing:border-box}
+.el .in{position:relative;box-sizing:border-box}
+.el img{display:block;width:100%;height:100%;pointer-events:none}
+.txt{white-space:normal;overflow:visible}
+[data-act]{cursor:pointer}
+.el{transition:opacity .35s}
+.fly{transition:transform .8s cubic-bezier(.5,.1,.3,1),opacity .6s}
+.amb{position:absolute;pointer-events:none}
+#sheet,#ovl,#fixed{position:absolute;left:0;top:0;width:1280px;height:800px}
+#sheet{z-index:10}#ovl{z-index:1000;pointer-events:none}#ovl .el{pointer-events:auto}#sheet .el:not([data-act]){pointer-events:none}#fixed{z-index:900;pointer-events:none}#fixed .el{pointer-events:auto}
+#light{left:0;top:0;width:1280px;height:800px;z-index:880;
+ background:radial-gradient(ellipse 70% 60% at 14% 6%,rgba(255,238,190,.17),rgba(255,238,190,0) 70%),linear-gradient(135deg,rgba(0,0,0,0) 55%,rgba(30,10,0,.14) 100%)}
+#grain{left:0;top:0;width:1280px;height:800px;z-index:881;opacity:.08;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .25  0 0 0 0 .15  0 0 0 0 .05  0 0 0 1.4 -.25'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+/* boutons d'interface « verre » (translucides, flou d'arrière-plan) */
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.14));-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);
+ border:1px solid rgba(255,255,255,.62);box-shadow:0 6px 20px rgba(30,12,0,.32),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.18);color:#fff;
+ display:flex;align-items:center;justify-content:center;font-family:'Andika',sans-serif;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.glass.dark{background:linear-gradient(145deg,rgba(60,35,15,.48),rgba(60,35,15,.26));border-color:rgba(255,255,255,.42)}
+.pw{touch-action:none;cursor:grab}
+.pl{position:absolute;top:0}
+#perle .in{filter:grayscale(0.32) brightness(0.82) drop-shadow(0 0 8px rgba(255,205,70,0.54));transition:filter 1.4s}#stage.s-stored #perle .in{filter:grayscale(0.27) brightness(0.85) drop-shadow(0 0 9px rgba(255,205,70,0.62))}</style></head><body><div id="stage" class="">
+<div id="fond" class="el " data-name="Feuille de papier (page unique)" style="left:0px;top:0px;width:1280px;height:800px;z-index:0"><div class="in" style=""><img src="../assets/page.webp" draggable="false"></div></div>
+<div id="sheet">
+<div id="papier-nuit" class="el " data-name="Papier bleu nuit déchiré" style="left:96px;top:34px;width:540px;height:728px;z-index:12;filter:drop-shadow(.8px 1.2px .8px rgba(35,15,4,.40)) drop-shadow(3px 4.5px 4.5px rgba(40,20,5,.30))"><div class="in" style="width:100%;height:100%;transform:rotate(-0.5deg);background:linear-gradient(160deg,#1f2b5a,#151f48);clip-path:polygon(0 1%,6% 0,14% .8%,25% 0,38% .9%,52% 0,66% .8%,80% 0,92% .9%,100% .2%,100% 99%,92% 100%,78% 99.2%,62% 100%,46% 99.1%,30% 100%,14% 99.3%,0 100%)"></div></div>
+<div id="lune" class="el " data-name="Lune (indicateur « soir »)" style="left:126px;top:62px;width:56px;height:56px;z-index:14;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6c8,#e8cf72);box-shadow:inset -18px -6px 0 0 #1b2650"></div></div>
+<div id="titre" class="el txt " data-name="Titre" style="left:200px;top:66px;width:380px;height:46px;z-index:16;font-family:'Caveat Brush';font-size:36px;color:#f4e7c3;line-height:1.15;text-align:left">Le soir du jour 8</div>
+<div id="polaroid" class="el " data-name="Polaroïd du soir" style="left:128px;top:128px;width:252px;height:297.4px;z-index:18;filter:drop-shadow(.8px 1.2px .8px rgba(35,15,4,.40)) drop-shadow(3px 4.5px 4.5px rgba(40,20,5,.30))"><div class="in" style="width:100%;height:100%;transform:rotate(-2deg)"><div style="position:absolute;inset:0;background:#f8f2e4;box-shadow:inset 0 0 0 1px rgba(120,90,50,.25)"></div><img src="../assets/j08-soir-1.webp" style="position:absolute;left:18.9px;top:18.9px;width:214.2px;height:214.2px;object-fit:cover;box-shadow:inset 0 0 4px #000"><div style="position:absolute;left:0;right:0;top:237.1px;text-align:center;font-family:Caveat;font-size:24px;color:#2B3A67;line-height:1.1">le pudding au lait</div></div></div>
+<div id="polaroid-scotch" class="el " data-name="Scotch du polaroïd" style="left:214px;top:116px;width:80px;height:26.2px;z-index:20;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="transform:rotate(3deg)"><img src="../assets/tape-kraft.webp" draggable="false"></div></div>
+<div id="exclamation" class="el txt " data-name="Exclamation" style="left:410px;top:160px;width:200px;height:110px;z-index:22;font-family:'Caveat';font-size:29px;color:#f4e7c3;line-height:31px;text-align:left;font-weight:700;transform:rotate(-3deg)">Miam, ça tremblote !</div>
+<div id="histoire" class="el txt " data-name="Récit de Xiao Long" data-act="audio:j08-soir" style="left:130px;top:452px;width:476px;height:300px;z-index:24;font-family:'Andika';font-size:18.5px;color:#f4e7c3;line-height:27.8px;text-align:left">À la maison Chen, sur un mur sculpté, il y a un petit dragon qui me ressemble. Et juste en dessous… la canne de Mamie ! Elle l&#x27;avait posée pour admirer les sculptures, puis elle l&#x27;a oubliée. La marchande de desserts m&#x27;a raconté qu&#x27;elle a mangé trois bols de pudding au lait, et qu&#x27;elle est repartie avec une grande moustache blanche. Elle lui a demandé le train pour « les montagnes en pain de sucre ». Demain, on l&#x27;aura !</div>
+<div id="titre-objet" class="el txt " data-name="Titre" style="left:700px;top:36px;width:420px;height:46px;z-index:26;font-family:'Caveat Brush';font-size:38px;color:#2B3A67;line-height:1.15;text-align:left">Objet trouvé !</div>
+<div id="objet" class="el " data-name="Objet : La canne de Mamie" data-act="set:stored" data-vis="!stored" style="left:712px;top:96px;width:129px;height:250px;z-index:28;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="transform:rotate(-3deg)"><img src="../assets/j08-soir-3.webp" draggable="false"></div></div>
+<div id="etiquette-objet" class="el " data-name="Étiquette cartonnée" style="left:960px;top:100px;width:240px;height:127.3px;z-index:30;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="transform:rotate(2deg)"><img src="../assets/etiquette.webp" draggable="false"></div></div>
+<div id="etiquette-objet-txt" class="el txt " data-name="Texte de l&#x27;étiquette" style="left:1034.4px;top:125.5px;width:144px;height:78.9px;z-index:32;font-family:'Caveat';font-size:25px;color:#6b3b1c;line-height:26.2px;text-align:center;font-weight:700;transform:rotate(2deg)">La canne de Mamie</div>
+<div id="indice" class="el txt " data-name="Indication" data-vis="!stored" style="left:966px;top:215px;width:240px;height:56px;z-index:34;font-family:'Caveat';font-size:21px;color:#8a6a45;line-height:22px;text-align:left">Toucher l&#x27;objet pour le ranger dans la valise</div>
+<div id="extra" class="el " data-name="Autocollant : un bol de pudding" style="left:900px;top:279.2px;width:140px;height:109.7px;z-index:38;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="transform:rotate(3deg)"><img src="../assets/j08-soir-2.webp" draggable="false"></div></div>
+<div id="extra-legende" class="el txt " data-name="Légende" style="left:876px;top:404px;width:200px;height:26px;z-index:40;font-family:'Caveat';font-size:19px;color:#2B3A67;line-height:1.15;text-align:center">un bol de pudding</div>
+<div id="valise" class="el " data-name="Valise de Mamie (ouverte)" style="left:720px;top:452px;width:480px;height:159.3px;z-index:42;filter:drop-shadow(.8px 1.2px .8px rgba(35,15,4,.40)) drop-shadow(3px 4.5px 4.5px rgba(40,20,5,.30))"><div class="in" style=""><img src="../assets/prologue2-3.webp" draggable="false"></div></div>
+<div id="plateau" class="el " data-name="Plateau amovible à 13 niches" style="left:720px;top:620px;width:480px;height:120px;z-index:44;filter:drop-shadow(.8px 1.2px .8px rgba(35,15,4,.40)) drop-shadow(3px 4.5px 4.5px rgba(40,20,5,.30))"><div class="in" style="width:100%;height:100%;background:linear-gradient(#7a5632,#5e4024);border-radius:10px;box-shadow:inset 0 2px 2px rgba(255,225,170,.28),inset 0 -3px 4px rgba(0,0,0,.45),inset 0 0 0 1px rgba(30,14,4,.55)"></div></div>
+<div id="case-1" class="el " data-name="Niche 1" style="left:736.8px;top:627.2px;width:52.8px;height:52.8px;z-index:46"><div class="in" style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 62% 66%,#6a4a2a 0%,#4a3019 55%,#33200f 100%);box-shadow:inset 2px 3px 4px rgba(0,0,0,.7),0 1px 0 rgba(255,225,170,.28)"><span style="position:absolute;left:0;right:0;top:16px;text-align:center;font-family:'Special Elite';font-size:17px;color:rgba(255,226,170,.42)">1</span></div></div>
+<div id="objet-case-1" class="el " data-name="Objet rangé n°1" style="left:739.2px;top:629.6px;width:48px;height:48px;z-index:48;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="width:100%;height:100%;background:#f6ecd2 url(../assets/j01-soir-4.webp) center/contain no-repeat;border-radius:50%"></div></div>
+<div id="case-2" class="el " data-name="Niche 2" style="left:801.6px;top:627.2px;width:52.8px;height:52.8px;z-index:50"><div class="in" style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 62% 66%,#6a4a2a 0%,#4a3019 55%,#33200f 100%);box-shadow:inset 2px 3px 4px rgba(0,0,0,.7),0 1px 0 rgba(255,225,170,.28)"><span style="position:absolute;left:0;right:0;top:16px;text-align:center;font-family:'Special Elite';font-size:17px;color:rgba(255,226,170,.42)">2</span></div></div>
+<div id="objet-case-2" class="el " data-name="Objet rangé n°2" style="left:804px;top:629.6px;width:48px;height:48px;z-index:52;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="width:100%;height:100%;background:#f6ecd2 url(../assets/j02-soir-3.webp) center/contain no-repeat;border-radius:50%"></div></div>
+<div id="case-3" class="el " data-name="Niche 3" style="left:866.4px;top:627.2px;width:52.8px;height:52.8px;z-index:54"><div class="in" style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 62% 66%,#6a4a2a 0%,#4a3019 55%,#33200f 100%);box-shadow:inset 2px 3px 4px rgba(0,0,0,.7),0 1px 0 rgba(255,225,170,.28)"><span style="position:absolute;left:0;right:0;top:16px;text-align:center;font-family:'Special Elite';font-size:17px;color:rgba(255,226,170,.42)">3</span></div></div>
+<div id="objet-case-3" class="el " data-name="Objet rangé n°3" style="left:868.8px;top:629.6px;width:48px;height:48px;z-index:56;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="width:100%;height:100%;background:#f6ecd2 url(../assets/j03-soir-4.webp) center/contain no-repeat;border-radius:50%"></div></div>
+<div id="case-4" class="el " data-name="Niche 4" style="left:931.2px;top:627.2px;width:52.8px;height:52.8px;z-index:58"><div class="in" style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 62% 66%,#6a4a2a 0%,#4a3019 55%,#33200f 100%);box-shadow:inset 2px 3px 4px rgba(0,0,0,.7),0 1px 0 rgba(255,225,170,.28)"><span style="position:absolute;left:0;right:0;top:16px;text-align:center;font-family:'Special Elite';font-size:17px;color:rgba(255,226,170,.42)">4</span></div></div>
+<svg id="fleche" class="el " data-name="Flèche vers la valise" data-vis="!stored" style="left:0px;top:0px;width:1280px;height:800px;overflow:visible;pointer-events:none;z-index:60"><path d="M830 352 C 816 384, 846 410, 862 440" stroke="#8a6a45" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-dasharray="1 9"/><path d="M850 428 L863 444 L873 426" stroke="#8a6a45" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div id="objet-case-4" class="el " data-name="Objet rangé n°4" style="left:933.6px;top:629.6px;width:48px;height:48px;z-index:60;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="width:100%;height:100%;background:#f6ecd2 url(../assets/j04-soir-4.webp) center/contain no-repeat;border-radius:50%"></div></div>
+<div id="case-5" class="el " data-name="Niche 5" style="left:996px;top:627.2px;width:52.8px;height:52.8px;z-index:62"><div class="in" style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 62% 66%,#6a4a2a 0%,#4a3019 55%,#33200f 100%);box-shadow:inset 2px 3px 4px rgba(0,0,0,.7),0 1px 0 rgba(255,225,170,.28)"><span style="position:absolute;left:0;right:0;top:16px;text-align:center;font-family:'Special Elite';font-size:17px;color:rgba(255,226,170,.42)">5</span></div></div>
+<div id="objet-case-5" class="el " data-name="Objet rangé n°5" style="left:998.4px;top:629.6px;width:48px;height:48px;z-index:64;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="width:100%;height:100%;background:#f6ecd2 url(../assets/j05-soir-4.webp) center/contain no-repeat;border-radius:50%"></div></div>
+<div id="case-6" class="el " data-name="Niche 6" style="left:1060.8px;top:627.2px;width:52.8px;height:52.8px;z-index:66"><div class="in" style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 62% 66%,#6a4a2a 0%,#4a3019 55%,#33200f 100%);box-shadow:inset 2px 3px 4px rgba(0,0,0,.7),0 1px 0 rgba(255,225,170,.28)"><span style="position:absolute;left:0;right:0;top:16px;text-align:center;font-family:'Special Elite';font-size:17px;color:rgba(255,226,170,.42)">6</span></div></div>
+<div id="objet-case-6" class="el " data-name="Objet rangé n°6" style="left:1063.2px;top:629.6px;width:48px;height:48px;z-index:68;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="width:100%;height:100%;background:#f6ecd2 url(../assets/j06-soir-4.webp) center/contain no-repeat;border-radius:50%"></div></div>
+<div id="case-7" class="el " data-name="Niche 7" style="left:1125.6px;top:627.2px;width:52.8px;height:52.8px;z-index:70"><div class="in" style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 62% 66%,#6a4a2a 0%,#4a3019 55%,#33200f 100%);box-shadow:inset 2px 3px 4px rgba(0,0,0,.7),0 1px 0 rgba(255,225,170,.28)"><span style="position:absolute;left:0;right:0;top:16px;text-align:center;font-family:'Special Elite';font-size:17px;color:rgba(255,226,170,.42)">7</span></div></div>
+<div id="objet-case-7" class="el " data-name="Objet rangé n°7" style="left:1128px;top:629.6px;width:48px;height:48px;z-index:72;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="width:100%;height:100%;background:#f6ecd2 url(../assets/j07-soir-4.webp) center/contain no-repeat;border-radius:50%"></div></div>
+<div id="case-8" class="el " data-name="Niche 8" style="left:769.2px;top:684.8px;width:52.8px;height:52.8px;z-index:74"><div class="in" style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 62% 66%,#6a4a2a 0%,#4a3019 55%,#33200f 100%);box-shadow:inset 2px 3px 4px rgba(0,0,0,.7),0 1px 0 rgba(255,225,170,.28)"><span style="position:absolute;left:0;right:0;top:16px;text-align:center;font-family:'Special Elite';font-size:17px;color:rgba(255,226,170,.42)">8</span></div></div>
+<div id="objet-case-8" class="el " data-name="Objet rangé n°8" data-vis="stored" style="left:771.6px;top:687.2px;width:48px;height:48px;z-index:76;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="width:100%;height:100%;background:#f6ecd2 url(../assets/j08-soir-3.webp) center/contain no-repeat;border-radius:50%"></div></div>
+<div id="case-9" class="el " data-name="Niche 9" style="left:834px;top:684.8px;width:52.8px;height:52.8px;z-index:78"><div class="in" style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 62% 66%,#6a4a2a 0%,#4a3019 55%,#33200f 100%);box-shadow:inset 2px 3px 4px rgba(0,0,0,.7),0 1px 0 rgba(255,225,170,.28)"><span style="position:absolute;left:0;right:0;top:16px;text-align:center;font-family:'Special Elite';font-size:17px;color:rgba(255,226,170,.42)">9</span></div></div>
+<div id="case-10" class="el " data-name="Niche 10" style="left:898.8px;top:684.8px;width:52.8px;height:52.8px;z-index:80"><div class="in" style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 62% 66%,#6a4a2a 0%,#4a3019 55%,#33200f 100%);box-shadow:inset 2px 3px 4px rgba(0,0,0,.7),0 1px 0 rgba(255,225,170,.28)"><span style="position:absolute;left:0;right:0;top:16px;text-align:center;font-family:'Special Elite';font-size:17px;color:rgba(255,226,170,.42)">10</span></div></div>
+<div id="case-11" class="el " data-name="Niche 11" style="left:963.6px;top:684.8px;width:52.8px;height:52.8px;z-index:82"><div class="in" style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 62% 66%,#6a4a2a 0%,#4a3019 55%,#33200f 100%);box-shadow:inset 2px 3px 4px rgba(0,0,0,.7),0 1px 0 rgba(255,225,170,.28)"><span style="position:absolute;left:0;right:0;top:16px;text-align:center;font-family:'Special Elite';font-size:17px;color:rgba(255,226,170,.42)">11</span></div></div>
+<div id="case-12" class="el " data-name="Niche 12" style="left:1028.4px;top:684.8px;width:52.8px;height:52.8px;z-index:84"><div class="in" style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 62% 66%,#6a4a2a 0%,#4a3019 55%,#33200f 100%);box-shadow:inset 2px 3px 4px rgba(0,0,0,.7),0 1px 0 rgba(255,225,170,.28)"><span style="position:absolute;left:0;right:0;top:16px;text-align:center;font-family:'Special Elite';font-size:17px;color:rgba(255,226,170,.42)">12</span></div></div>
+<div id="case-13" class="el " data-name="Niche 13" style="left:1093.2px;top:684.8px;width:52.8px;height:52.8px;z-index:86"><div class="in" style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 62% 66%,#6a4a2a 0%,#4a3019 55%,#33200f 100%);box-shadow:inset 2px 3px 4px rgba(0,0,0,.7),0 1px 0 rgba(255,225,170,.28)"><span style="position:absolute;left:0;right:0;top:16px;text-align:center;font-family:'Special Elite';font-size:17px;color:rgba(255,226,170,.42)">13</span></div></div>
+<div id="perle" class="el " data-name="Perle de Lumière (dans la valise)" style="left:1125.6px;top:456px;width:62.4px;height:63.5px;z-index:88;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="filter:grayscale(.7) brightness(.6)"><img src="../assets/prologue1-4.webp" draggable="false"></div></div>
+<div id="demain" class="el txt " data-name="Demain" style="left:724px;top:740px;width:470px;height:30px;z-index:90;font-family:'Caveat';font-size:24px;color:#6b3b1c;line-height:1.15;text-align:left;font-weight:700">Demain : les montagnes en pain de sucre ! … zzz</div>
+<div id="deco-1" class="el " data-name="Coup de tampon encreur" style="left:1072px;top:296px;width:150px;height:113px;z-index:96"><div class="in" style="transform:rotate(3deg);mix-blend-mode:multiply;opacity:0.8"><img src="../assets/lb-224.webp" draggable="false"></div></div>
+</div>
+<div id="light" class="amb"></div><div id="grain" class="amb"></div>
+<div id="fixed"><div id="ruban" class="el " data-name="Ruban marque-page (sommaire)" style="left:34px;top:-4px;width:46px;height:138px;z-index:900;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style=""><img src="../assets/ruban.webp" draggable="false"></div></div>
+<div id="ruban-tap" class="el " data-name="Zone tactile du ruban" data-act="go:02-sommaire" style="left:18px;top:0px;width:80px;height:150px;z-index:901;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="width:100%;height:100%"></div></div>
+<div id="coin-precedent" class="el " data-name="Coin corné bas-gauche : page précédente" data-act="go:34-j08-souvenirs" style="left:0px;top:720px;width:80px;height:80px;z-index:902;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="width:100%;height:100%;background:linear-gradient(135deg,#f3e1b4 0%,#c9a468 100%);clip-path:polygon(0 0,100% 100%,0 100%)"></div></div>
+<div id="coin-suivant" class="el " data-name="Coin corné bas-droite : page suivante" data-act="go:36-j09-matin" style="left:1200px;top:720px;width:80px;height:80px;z-index:903;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="width:100%;height:100%;background:linear-gradient(225deg,#f3e1b4 0%,#c9a468 100%);clip-path:polygon(100% 0,100% 100%,0 100%)"></div></div></div>
+<div id="ovl">
+
+</div>
+</div><script>
+const st=document.getElementById('stage');
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/800);st.style.transform='scale('+k+')';st.style.left=(innerWidth-1280*k)/2+'px';st.style.top=(innerHeight-800*k)/2+'px'}
+addEventListener('resize',fit);fit();
+const has=f=>st.classList.contains('s-'+f);
+function refresh(){
+  const n=[...st.classList].filter(c=>/^s-f\d$/.test(c)).length;
+  if(n>=7)st.classList.add('s-all');else st.classList.remove('s-all');
+  document.querySelectorAll('[data-vis]').forEach(e=>{const ok=e.dataset.vis.split('&').every(t=>{const neg=t[0]=='!';const f=neg?t.slice(1):t;return has(f)!==neg});e.style.display=ok?'':'none'});
+  document.querySelectorAll('[data-count]').forEach(e=>{e.textContent=n+' sur 7'});
+  document.querySelectorAll('[data-count2]').forEach(e=>{e.textContent=n+'/7'});
+}
+document.addEventListener('click',ev=>{
+  const a=ev.target.closest('[data-act]');if(!a)return;
+  a.dataset.act.split(';').forEach(c=>{const i=c.indexOf(':');const k=c.slice(0,i),v=c.slice(i+1);
+    if(k=='set')st.classList.add('s-'+v);else if(k=='unset')st.classList.remove('s-'+v);
+    else if(k=='toggle')st.classList.toggle('s-'+v);
+    else if(k=='go')turn(v);else if(k=='pan')pan(+v);
+    else if(k=='exclusive'){const [a1,b1]=v.split(',');st.classList.add('s-'+a1);st.classList.remove('s-'+b1)}
+    else if(k=='audio'){if(window.parent!==window){try{window.parent.postMessage({xl:'audio',id:v},'*')}catch(e){}}}
+  });refresh();ev.stopPropagation();
+});
+/* tourner de page : dans le carnet (cadre parent) la feuille glisse ; en page isolée, simple changement de page */
+function turn(dest){
+  if(window.parent!==window){try{window.parent.postMessage({xl:'go',dest:dest},'*');return}catch(e){}}
+  location.href=dest+'.html';
+}
+/* panoramique de la fenêtre de zoom (cherche et trouve), limitée à UNE page */
+function setpan(l,x){x=Math.max(+l.dataset.min,Math.min(0,x));l.dataset.x=x;l.style.left=x+'px'}
+function pan(dx){const l=document.querySelector('.pl');if(l)setpan(l,(+l.dataset.x||0)+dx)}
+document.querySelectorAll('.pw').forEach(w=>{const l=w.querySelector('.pl');setpan(l,+l.dataset.min/2);
+  let sx=0,x0=0,dr=false,mv=false;
+  w.addEventListener('pointerdown',e=>{dr=true;mv=false;sx=e.clientX;x0=+l.dataset.x});
+  w.addEventListener('pointermove',e=>{if(!dr)return;const k=st.getBoundingClientRect().width/1280,dx=(e.clientX-sx)/k;if(Math.abs(dx)>6)mv=true;if(mv)setpan(l,x0+dx)});
+  addEventListener('pointerup',()=>{dr=false});
+  w.addEventListener('click',e=>{if(mv){e.stopPropagation();e.preventDefault();mv=false}},true)});
+/* geste « tourner la page » : le glissement horizontal est envoyé au cadre parent (le carnet), qui fait pivoter la feuille */
+(function(){let sx=0,sy=0,t0=0,on=false,drag=false,swallow=false,id=0;
+  const blocked=()=>st.classList.contains('s-viewer')||st.classList.contains('s-flipped');
+  addEventListener('pointerdown',e=>{if(window.parent===window||blocked())return;on=true;drag=false;sx=e.screenX;sy=e.screenY;t0=Date.now();id=e.pointerId});
+  addEventListener('pointermove',e=>{if(!on)return;const dx=e.screenX-sx,dy=e.screenY-sy;
+    if(!drag){if(Math.abs(dx)>16&&Math.abs(dx)>Math.abs(dy)*1.3){drag=true;try{document.documentElement.setPointerCapture(id)}catch(_){ }parent.postMessage({xl:'drag',phase:'start'},'*')}else return}
+    parent.postMessage({xl:'drag',phase:'move',dx:dx},'*')});
+  const end=e=>{if(!on)return;on=false;if(drag){swallow=true;setTimeout(()=>{swallow=false},60);parent.postMessage({xl:'drag',phase:'end',dx:e.screenX-sx,dt:Date.now()-t0},'*')}};
+  addEventListener('pointerup',end);addEventListener('pointercancel',end);
+  addEventListener('keydown',e=>{if(window.parent!==window&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))parent.postMessage({xl:'key',k:e.key},'*')});
+  addEventListener('click',ev=>{if(swallow){ev.stopPropagation();ev.preventDefault()}},true);
+})();
+const q=new URLSearchParams(location.search).get('s');if(q)q.split(',').forEach(f=>st.classList.add('s-'+f));
+refresh();
+</script></body></html>

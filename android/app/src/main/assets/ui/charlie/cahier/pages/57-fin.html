@@ -1,0 +1,128 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=1280,height=800"><title>Diplôme et « J&#x27;ai goûté »</title><style>
+@font-face{font-family:'Caveat Brush';src:url(../assets/fonts/caveat-brush-latin-400-normal.woff2)}
+@font-face{font-family:'Caveat';font-weight:500;src:url(../assets/fonts/caveat-latin-500-normal.woff2)}
+@font-face{font-family:'Caveat';font-weight:700;src:url(../assets/fonts/caveat-latin-700-normal.woff2)}
+@font-face{font-family:'Special Elite';src:url(../assets/fonts/special-elite-latin-400-normal.woff2)}
+@font-face{font-family:'Andika';font-weight:400;src:url(../assets/fonts/andika-latin-400-normal.woff2)}
+@font-face{font-family:'Andika';font-weight:700;src:url(../assets/fonts/andika-latin-700-normal.woff2)}
+html,body{margin:0;height:100%;background:#1b110a;overflow:hidden;touch-action:none;overscroll-behavior:none}
+#stage{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;overflow:hidden;font-family:'Caveat',cursive;font-weight:500;user-select:none;-webkit-user-select:none}
+.el{position:absolute;box-sizing:border-box}
+.el .in{position:relative;box-sizing:border-box}
+.el img{display:block;width:100%;height:100%;pointer-events:none}
+.txt{white-space:normal;overflow:visible}
+[data-act]{cursor:pointer}
+.el{transition:opacity .35s}
+.fly{transition:transform .8s cubic-bezier(.5,.1,.3,1),opacity .6s}
+.amb{position:absolute;pointer-events:none}
+#sheet,#ovl,#fixed{position:absolute;left:0;top:0;width:1280px;height:800px}
+#sheet{z-index:10}#ovl{z-index:1000;pointer-events:none}#ovl .el{pointer-events:auto}#sheet .el:not([data-act]){pointer-events:none}#fixed{z-index:900;pointer-events:none}#fixed .el{pointer-events:auto}
+#light{left:0;top:0;width:1280px;height:800px;z-index:880;
+ background:radial-gradient(ellipse 70% 60% at 14% 6%,rgba(255,238,190,.17),rgba(255,238,190,0) 70%),linear-gradient(135deg,rgba(0,0,0,0) 55%,rgba(30,10,0,.14) 100%)}
+#grain{left:0;top:0;width:1280px;height:800px;z-index:881;opacity:.08;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .25  0 0 0 0 .15  0 0 0 0 .05  0 0 0 1.4 -.25'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+/* boutons d'interface « verre » (translucides, flou d'arrière-plan) */
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.14));-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);
+ border:1px solid rgba(255,255,255,.62);box-shadow:0 6px 20px rgba(30,12,0,.32),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.18);color:#fff;
+ display:flex;align-items:center;justify-content:center;font-family:'Andika',sans-serif;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.glass.dark{background:linear-gradient(145deg,rgba(60,35,15,.48),rgba(60,35,15,.26));border-color:rgba(255,255,255,.42)}
+.pw{touch-action:none;cursor:grab}
+.pl{position:absolute;top:0}
+</style></head><body><div id="stage" class="">
+<div id="fond" class="el " data-name="Feuille de papier (page unique)" style="left:0px;top:0px;width:1280px;height:800px;z-index:0"><div class="in" style=""><img src="../assets/page.webp" draggable="false"></div></div>
+<div id="sheet">
+<div id="feuille" class="el " data-name="Diplôme (feuille)" style="left:100px;top:40px;width:480px;height:702.9px;z-index:10;filter:drop-shadow(.8px 1.2px .8px rgba(35,15,4,.40)) drop-shadow(3px 4.5px 4.5px rgba(40,20,5,.30))"><div class="in" style="transform:rotate(-1deg)"><img src="../assets/feuille.webp" draggable="false"></div></div>
+<div id="scotch-diplome" class="el " data-name="Scotch" style="left:250px;top:34px;width:160px;height:49.5px;z-index:12;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="transform:rotate(-3deg)"><img src="../assets/tape-fleurs.webp" draggable="false"></div></div>
+<div id="dip-titre" class="el txt " data-name="Titre du diplôme" style="left:141.1px;top:79.4px;width:400px;height:91.4px;z-index:14;font-family:'Caveat Brush';font-size:38.9px;color:#B2342A;line-height:44.1px;text-align:center;transform:rotate(-1deg);transform-origin:199px 312px">Diplôme de<br>grande exploratrice</div>
+<div id="dip-texte" class="el txt " data-name="Texte du diplôme" style="left:148px;top:172.1px;width:393.1px;height:308.6px;z-index:16;font-family:'Caveat';font-size:25.1px;color:#2B3A67;line-height:44.1px;text-align:center;transform:rotate(-1deg);transform-origin:192px 219px">Ce diplôme est décerné à Charlie pour avoir aidé Xiao Long à suivre Mamie Nainai pendant 13 jours, de Hong Kong à Macao, de Canton à la rivière Li, et à rapporter la Perle de Lumière dans la baie de Hong Kong.</div>
+<div id="signature" class="el txt " data-name="Signature de Mamie" style="left:150.3px;top:569.1px;width:228.6px;height:44.1px;z-index:18;font-family:'Caveat Brush';font-size:36.6px;color:#2B3A67;line-height:1.15;text-align:left;transform:rotate(-1deg);transform-origin:190px -178px">Mamie Nainai</div>
+<div id="signature-label" class="el txt " data-name="Libellé signature" style="left:152.6px;top:613.7px;width:217.1px;height:18px;z-index:20;font-family:'Special Elite';font-size:12.5px;color:#8a6a45;line-height:1.15;text-align:left;transform:rotate(-1deg);transform-origin:187px -222px">signature de Mamie</div>
+<div id="empreinte" class="el " data-name="Empreinte dorée de Xiao Long" style="left:408.6px;top:561.1px;width:109.7px;height:109.3px;z-index:22;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="transform:rotate(8deg)"><img src="../assets/fin-2.webp" draggable="false"></div></div>
+<div id="empreinte-label" class="el txt " data-name="Libellé empreinte" style="left:390.3px;top:677.7px;width:150px;height:18px;z-index:24;font-family:'Special Elite';font-size:12.5px;color:#8a6a45;line-height:1.15;text-align:center;transform:rotate(-1deg)">patte de Xiao Long</div>
+<div id="gout-titre" class="el txt " data-name="Titre J&#x27;ai goûté" style="left:680px;top:36px;width:560px;height:50px;z-index:26;font-family:'Caveat Brush';font-size:40px;color:#2B3A67;line-height:1.15;text-align:left">J&#x27;ai goûté… et j&#x27;ai aimé ?</div>
+<div id="gout-0" class="el txt " data-name="Libellé une tartelette aux œufs" style="left:680px;top:118px;width:300px;height:60px;z-index:28;font-family:'Caveat';font-size:26px;color:#2B3A67;line-height:27px;text-align:left;font-weight:700;display:flex;align-items:center">Une tartelette aux œufs</div>
+<div id="miam-0" class="el " data-name="Miam 1" data-act="exclusive:m0,b0" style="left:1000px;top:112px;width:108px;height:68px;z-index:30"><div class="in" style="width:100%;height:100%;border:2.5px dashed rgba(43,58,103,.5);border-radius:34px;display:flex;align-items:center;justify-content:center;font:700 32px Caveat;color:#2e7d3c">miam</div></div>
+<div id="beurk-0" class="el " data-name="Beurk 1" data-act="exclusive:b0,m0" style="left:1122px;top:112px;width:108px;height:68px;z-index:32"><div class="in" style="width:100%;height:100%;border:2.5px dashed rgba(43,58,103,.5);border-radius:34px;display:flex;align-items:center;justify-content:center;font:700 32px Caveat;color:#a0402f">beurk</div></div>
+<div id="miam-sel-0" class="el " data-name="Miam choisi 1" data-vis="m0" style="left:1000px;top:112px;width:108px;height:68px;z-index:34"><div class="in" style="width:100%;height:100%;border:4px solid #2e7d3c;border-radius:34px;background:rgba(46,125,60,.16);pointer-events:none"></div></div>
+<div id="beurk-sel-0" class="el " data-name="Beurk choisi 1" data-vis="b0" style="left:1122px;top:112px;width:108px;height:68px;z-index:36"><div class="in" style="width:100%;height:100%;border:4px solid #a0402f;border-radius:34px;background:rgba(160,64,47,.16);pointer-events:none"></div></div>
+<div id="gout-1" class="el txt " data-name="Libellé du pudding au lait" style="left:680px;top:206px;width:300px;height:60px;z-index:38;font-family:'Caveat';font-size:26px;color:#2B3A67;line-height:27px;text-align:left;font-weight:700;display:flex;align-items:center">Du pudding au lait</div>
+<div id="miam-1" class="el " data-name="Miam 2" data-act="exclusive:m1,b1" style="left:1000px;top:200px;width:108px;height:68px;z-index:40"><div class="in" style="width:100%;height:100%;border:2.5px dashed rgba(43,58,103,.5);border-radius:34px;display:flex;align-items:center;justify-content:center;font:700 32px Caveat;color:#2e7d3c">miam</div></div>
+<div id="beurk-1" class="el " data-name="Beurk 2" data-act="exclusive:b1,m1" style="left:1122px;top:200px;width:108px;height:68px;z-index:42"><div class="in" style="width:100%;height:100%;border:2.5px dashed rgba(43,58,103,.5);border-radius:34px;display:flex;align-items:center;justify-content:center;font:700 32px Caveat;color:#a0402f">beurk</div></div>
+<div id="miam-sel-1" class="el " data-name="Miam choisi 2" data-vis="m1" style="left:1000px;top:200px;width:108px;height:68px;z-index:44"><div class="in" style="width:100%;height:100%;border:4px solid #2e7d3c;border-radius:34px;background:rgba(46,125,60,.16);pointer-events:none"></div></div>
+<div id="beurk-sel-1" class="el " data-name="Beurk choisi 2" data-vis="b1" style="left:1122px;top:200px;width:108px;height:68px;z-index:46"><div class="in" style="width:100%;height:100%;border:4px solid #a0402f;border-radius:34px;background:rgba(160,64,47,.16);pointer-events:none"></div></div>
+<div id="gout-2" class="el txt " data-name="Libellé des raviolis (dim sum)" style="left:680px;top:294px;width:300px;height:60px;z-index:48;font-family:'Caveat';font-size:26px;color:#2B3A67;line-height:27px;text-align:left;font-weight:700;display:flex;align-items:center">Des raviolis (dim sum)</div>
+<div id="miam-2" class="el " data-name="Miam 3" data-act="exclusive:m2,b2" style="left:1000px;top:288px;width:108px;height:68px;z-index:50"><div class="in" style="width:100%;height:100%;border:2.5px dashed rgba(43,58,103,.5);border-radius:34px;display:flex;align-items:center;justify-content:center;font:700 32px Caveat;color:#2e7d3c">miam</div></div>
+<div id="beurk-2" class="el " data-name="Beurk 3" data-act="exclusive:b2,m2" style="left:1122px;top:288px;width:108px;height:68px;z-index:52"><div class="in" style="width:100%;height:100%;border:2.5px dashed rgba(43,58,103,.5);border-radius:34px;display:flex;align-items:center;justify-content:center;font:700 32px Caveat;color:#a0402f">beurk</div></div>
+<div id="miam-sel-2" class="el " data-name="Miam choisi 3" data-vis="m2" style="left:1000px;top:288px;width:108px;height:68px;z-index:54"><div class="in" style="width:100%;height:100%;border:4px solid #2e7d3c;border-radius:34px;background:rgba(46,125,60,.16);pointer-events:none"></div></div>
+<div id="beurk-sel-2" class="el " data-name="Beurk choisi 3" data-vis="b2" style="left:1122px;top:288px;width:108px;height:68px;z-index:56"><div class="in" style="width:100%;height:100%;border:4px solid #a0402f;border-radius:34px;background:rgba(160,64,47,.16);pointer-events:none"></div></div>
+<div id="gout-3" class="el txt " data-name="Libellé une glace servie par un robot" style="left:680px;top:382px;width:300px;height:60px;z-index:58;font-family:'Caveat';font-size:26px;color:#2B3A67;line-height:27px;text-align:left;font-weight:700;display:flex;align-items:center">Une glace servie par un robot</div>
+<div id="miam-3" class="el " data-name="Miam 4" data-act="exclusive:m3,b3" style="left:1000px;top:376px;width:108px;height:68px;z-index:60"><div class="in" style="width:100%;height:100%;border:2.5px dashed rgba(43,58,103,.5);border-radius:34px;display:flex;align-items:center;justify-content:center;font:700 32px Caveat;color:#2e7d3c">miam</div></div>
+<div id="beurk-3" class="el " data-name="Beurk 4" data-act="exclusive:b3,m3" style="left:1122px;top:376px;width:108px;height:68px;z-index:62"><div class="in" style="width:100%;height:100%;border:2.5px dashed rgba(43,58,103,.5);border-radius:34px;display:flex;align-items:center;justify-content:center;font:700 32px Caveat;color:#a0402f">beurk</div></div>
+<div id="miam-sel-3" class="el " data-name="Miam choisi 4" data-vis="m3" style="left:1000px;top:376px;width:108px;height:68px;z-index:64"><div class="in" style="width:100%;height:100%;border:4px solid #2e7d3c;border-radius:34px;background:rgba(46,125,60,.16);pointer-events:none"></div></div>
+<div id="beurk-sel-3" class="el " data-name="Beurk choisi 4" data-vis="b3" style="left:1122px;top:376px;width:108px;height:68px;z-index:66"><div class="in" style="width:100%;height:100%;border:4px solid #a0402f;border-radius:34px;background:rgba(160,64,47,.16);pointer-events:none"></div></div>
+<div id="gout-4" class="el txt " data-name="Libellé une mandarine" style="left:680px;top:470px;width:300px;height:60px;z-index:68;font-family:'Caveat';font-size:26px;color:#2B3A67;line-height:27px;text-align:left;font-weight:700;display:flex;align-items:center">Une mandarine</div>
+<div id="miam-4" class="el " data-name="Miam 5" data-act="exclusive:m4,b4" style="left:1000px;top:464px;width:108px;height:68px;z-index:70"><div class="in" style="width:100%;height:100%;border:2.5px dashed rgba(43,58,103,.5);border-radius:34px;display:flex;align-items:center;justify-content:center;font:700 32px Caveat;color:#2e7d3c">miam</div></div>
+<div id="beurk-4" class="el " data-name="Beurk 5" data-act="exclusive:b4,m4" style="left:1122px;top:464px;width:108px;height:68px;z-index:72"><div class="in" style="width:100%;height:100%;border:2.5px dashed rgba(43,58,103,.5);border-radius:34px;display:flex;align-items:center;justify-content:center;font:700 32px Caveat;color:#a0402f">beurk</div></div>
+<div id="miam-sel-4" class="el " data-name="Miam choisi 5" data-vis="m4" style="left:1000px;top:464px;width:108px;height:68px;z-index:74"><div class="in" style="width:100%;height:100%;border:4px solid #2e7d3c;border-radius:34px;background:rgba(46,125,60,.16);pointer-events:none"></div></div>
+<div id="beurk-sel-4" class="el " data-name="Beurk choisi 5" data-vis="b4" style="left:1122px;top:464px;width:108px;height:68px;z-index:76"><div class="in" style="width:100%;height:100%;border:4px solid #a0402f;border-radius:34px;background:rgba(160,64,47,.16);pointer-events:none"></div></div>
+<div id="xl-gout" class="el " data-name="Xiao Long qui goûte" style="left:690px;top:565px;width:183px;height:200px;z-index:78;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style=""><img src="../assets/fin-3.webp" draggable="false"></div></div>
+<div id="gout-note" class="el txt " data-name="Note" style="left:910px;top:618px;width:215px;height:110px;z-index:80;font-family:'Caveat';font-size:27px;color:#6b3b1c;line-height:29px;text-align:left;font-weight:700">Du bambou ? Non, ça, c&#x27;est pour les pandas !</div>
+</div>
+<div id="light" class="amb"></div><div id="grain" class="amb"></div>
+<div id="fixed"><div id="ruban" class="el " data-name="Ruban marque-page (sommaire)" style="left:34px;top:-4px;width:46px;height:138px;z-index:900;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style=""><img src="../assets/ruban.webp" draggable="false"></div></div>
+<div id="ruban-tap" class="el " data-name="Zone tactile du ruban" data-act="go:02-sommaire" style="left:18px;top:0px;width:80px;height:150px;z-index:901;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="width:100%;height:100%"></div></div>
+<div id="coin-precedent" class="el " data-name="Coin corné bas-gauche : page précédente" data-act="go:56-avion" style="left:0px;top:720px;width:80px;height:80px;z-index:902;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="width:100%;height:100%;background:linear-gradient(135deg,#f3e1b4 0%,#c9a468 100%);clip-path:polygon(0 0,100% 100%,0 100%)"></div></div></div>
+<div id="ovl">
+
+</div>
+</div><script>
+const st=document.getElementById('stage');
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/800);st.style.transform='scale('+k+')';st.style.left=(innerWidth-1280*k)/2+'px';st.style.top=(innerHeight-800*k)/2+'px'}
+addEventListener('resize',fit);fit();
+const has=f=>st.classList.contains('s-'+f);
+function refresh(){
+  const n=[...st.classList].filter(c=>/^s-f\d$/.test(c)).length;
+  if(n>=7)st.classList.add('s-all');else st.classList.remove('s-all');
+  document.querySelectorAll('[data-vis]').forEach(e=>{const ok=e.dataset.vis.split('&').every(t=>{const neg=t[0]=='!';const f=neg?t.slice(1):t;return has(f)!==neg});e.style.display=ok?'':'none'});
+  document.querySelectorAll('[data-count]').forEach(e=>{e.textContent=n+' sur 7'});
+  document.querySelectorAll('[data-count2]').forEach(e=>{e.textContent=n+'/7'});
+}
+document.addEventListener('click',ev=>{
+  const a=ev.target.closest('[data-act]');if(!a)return;
+  a.dataset.act.split(';').forEach(c=>{const i=c.indexOf(':');const k=c.slice(0,i),v=c.slice(i+1);
+    if(k=='set')st.classList.add('s-'+v);else if(k=='unset')st.classList.remove('s-'+v);
+    else if(k=='toggle')st.classList.toggle('s-'+v);
+    else if(k=='go')turn(v);else if(k=='pan')pan(+v);
+    else if(k=='exclusive'){const [a1,b1]=v.split(',');st.classList.add('s-'+a1);st.classList.remove('s-'+b1)}
+    else if(k=='audio'){if(window.parent!==window){try{window.parent.postMessage({xl:'audio',id:v},'*')}catch(e){}}}
+  });refresh();ev.stopPropagation();
+});
+/* tourner de page : dans le carnet (cadre parent) la feuille glisse ; en page isolée, simple changement de page */
+function turn(dest){
+  if(window.parent!==window){try{window.parent.postMessage({xl:'go',dest:dest},'*');return}catch(e){}}
+  location.href=dest+'.html';
+}
+/* panoramique de la fenêtre de zoom (cherche et trouve), limitée à UNE page */
+function setpan(l,x){x=Math.max(+l.dataset.min,Math.min(0,x));l.dataset.x=x;l.style.left=x+'px'}
+function pan(dx){const l=document.querySelector('.pl');if(l)setpan(l,(+l.dataset.x||0)+dx)}
+document.querySelectorAll('.pw').forEach(w=>{const l=w.querySelector('.pl');setpan(l,+l.dataset.min/2);
+  let sx=0,x0=0,dr=false,mv=false;
+  w.addEventListener('pointerdown',e=>{dr=true;mv=false;sx=e.clientX;x0=+l.dataset.x});
+  w.addEventListener('pointermove',e=>{if(!dr)return;const k=st.getBoundingClientRect().width/1280,dx=(e.clientX-sx)/k;if(Math.abs(dx)>6)mv=true;if(mv)setpan(l,x0+dx)});
+  addEventListener('pointerup',()=>{dr=false});
+  w.addEventListener('click',e=>{if(mv){e.stopPropagation();e.preventDefault();mv=false}},true)});
+/* geste « tourner la page » : le glissement horizontal est envoyé au cadre parent (le carnet), qui fait pivoter la feuille */
+(function(){let sx=0,sy=0,t0=0,on=false,drag=false,swallow=false,id=0;
+  const blocked=()=>st.classList.contains('s-viewer')||st.classList.contains('s-flipped');
+  addEventListener('pointerdown',e=>{if(window.parent===window||blocked())return;on=true;drag=false;sx=e.screenX;sy=e.screenY;t0=Date.now();id=e.pointerId});
+  addEventListener('pointermove',e=>{if(!on)return;const dx=e.screenX-sx,dy=e.screenY-sy;
+    if(!drag){if(Math.abs(dx)>16&&Math.abs(dx)>Math.abs(dy)*1.3){drag=true;try{document.documentElement.setPointerCapture(id)}catch(_){ }parent.postMessage({xl:'drag',phase:'start'},'*')}else return}
+    parent.postMessage({xl:'drag',phase:'move',dx:dx},'*')});
+  const end=e=>{if(!on)return;on=false;if(drag){swallow=true;setTimeout(()=>{swallow=false},60);parent.postMessage({xl:'drag',phase:'end',dx:e.screenX-sx,dt:Date.now()-t0},'*')}};
+  addEventListener('pointerup',end);addEventListener('pointercancel',end);
+  addEventListener('keydown',e=>{if(window.parent!==window&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))parent.postMessage({xl:'key',k:e.key},'*')});
+  addEventListener('click',ev=>{if(swallow){ev.stopPropagation();ev.preventDefault()}},true);
+})();
+const q=new URLSearchParams(location.search).get('s');if(q)q.split(',').forEach(f=>st.classList.add('s-'+f));
+refresh();
+</script></body></html>
