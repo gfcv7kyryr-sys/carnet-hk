@@ -604,28 +604,27 @@ function setView(v, html, title) {
   if (!kv.hidden) { kv.innerHTML = html; kv.scrollTop = 0; }
   if (title != null) $('#ptitle').textContent = title;
 }
-const MED = { livre: ['#C8341F', '#D9A441'], cahier: ['#8A5A2B', '#D9A441'], stories: ['#2B3A67', '#D9A441'], pass: ['#2F6FD0', '#D9A441'], color: ['#2F7D6B', '#D9A441'], songs: ['#D9A441', '#C8341F'] };
-const door = (k, t, src, ph) => `<button class="ab-door" data-go="${k}"><span class="ab-med${ph ? ' ph' : ''}" style="--m:${MED[k][0]};--r:${MED[k][1]}"><img src="${src}" alt=""></span><b>${t}</b></button>`;
+const TONE = { livre: ['#2340B8', '#E0338A'], cahier: ['#E08A00', '#E8467C'], stories: ['#5E5CE6', '#0A84FF'], pass: ['#0A6CF0', '#1EC8C0'], color: ['#0B9466', '#1BAFD0'], songs: ['#E3262B', '#F28C28'] };
+const door = (k, t, src, ph) => `<button class="ch-tile" data-go="${k}"><span class="ch-card${ph ? ' ph' : ''}" style="--ta:${TONE[k][0]};--tb:${TONE[k][1]}"><img src="${src}" alt=""></span><b>${t}</b></button>`;
 const sealed = (day) => `<button class="ab-item locked" data-lock><span class="ab-moon lock"><b>${day}</b></span><span class="ab-lbl">Jour ${day}</span><small>${T ? esc(T.doorText(day)) : ''}</small></button>`;
 const open = day => !day || !T || T.dayOpen(day);
 const lanterns = n => `<span class="ab-lant" aria-hidden="true">${'<i></i>'.repeat(n)}</span>`;
 function home() {
   stopBook(); stopSong();
   const n = T ? T.daysToTrip() : 0, d = T ? T.tripDay() : 0;
-  const st = PK().kids?.stories || [], today = st.filter(s => open(s.day)).pop();
-  const count = n > 0 ? `Encore ${n} dodo${n > 1 ? 's' : ''}` : d ? `Jour ${d} du voyage` : 'Les souvenirs du voyage';
+  const big = n > 0 ? `<small>Encore</small>${n}<small>dodo${n > 1 ? 's' : ''}</small>` : d ? `<small>Jour</small>${d}<small>du voyage</small>` : '';
   const bg = 'img/accueil.webp';   // Xiao Long sur sa valise devant la baie de Hong Kong
-  setView('home', `<div class="ab-home"><img class="ab-bg" src="${bg}" alt="">
-      <div class="ab-titlecard"><span class="ab-kicker">Hong Kong · Macao · Chine du Sud</span><h1>Le carnet de Charlie</h1></div>
-      <div class="ab-count">${lanterns(3)}<span>${count}</span></div>
-      <div class="ab-band">
+  setView('home', `<div class="ch-home">
+      <div class="ch-hero"><img src="${bg}" alt="">
+        <div class="ch-over gl"><span class="k">Hong Kong · Macao · Chine du Sud</span>${big ? `<div class="ch-big">${big}</div>` : '<div class="ch-big t">Les souvenirs du voyage</div>'}</div></div>
+      <div class="ch-tiles">
         ${door('livre', 'Mon carnet de voyage', 'livre/a/X_cv_carnet.webp', 1)}
         ${door('cahier', 'Xiao Long et Mamie Nainai', 'cahier/assets/couverture-hk.webp', 1)}
         ${door('stories', 'Histoires du soir', 'img/1a6e3ec341e432f8fbe1450b9930caca.webp')}
         ${door('pass', 'Passeport', 'livre/a/O_passeport.webp', 1)}
         ${door('color', 'Coloriage', 'img/60c2c2f5285921f841870ec5b742c5bf.webp')}
         ${door('songs', 'Musique', 'img/48e3c5d324be8f1c52b78c3ddab42e36.webp')}
-      </div></div>`, '');
+      </div></div>`, 'Le carnet de Charlie');
 }
 /* Les deux livres du voyage, chacun dans son cadre : le double du carnet papier, et le cahier d'aventures de Xiao Long et Mamie Nainai. */
 function openBook(k) { stopBook(); stopSong(); setView(k, `<iframe class="ab-frame" src="${k}/index.html" title=""></iframe>`, k === 'livre' ? 'Mon carnet de voyage' : 'Xiao Long et Mamie Nainai'); }
