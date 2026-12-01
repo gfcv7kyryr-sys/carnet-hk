@@ -5,6 +5,17 @@ html,body{margin:0;height:100%;background:#1b110a;overflow:hidden;font-family:sy
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#1b110a;visibility:hidden;transform-origin:0 50%;backface-visibility:hidden;pointer-events:none}
 iframe.v{visibility:visible}iframe.c{pointer-events:auto}
 .sh{position:absolute;inset:0;pointer-events:none;opacity:0;transform-origin:0 50%}
+#nv{position:fixed;inset:0;z-index:30;pointer-events:none}
+.nb{position:absolute;pointer-events:auto;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.5);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;
+ background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.1));-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);box-shadow:0 4px 14px rgba(20,8,0,.35);opacity:.62;transition:opacity .2s,transform .15s;-webkit-tap-highlight-color:transparent}
+.nb:active{transform:scale(.92);opacity:1}.nb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.nb[hidden]{display:none}.nb.lk{opacity:.3}
+#bp{left:max(8px,env(safe-area-inset-left));top:50%;margin-top:-23px}#bn{right:max(8px,env(safe-area-inset-right));top:50%;margin-top:-23px}
+#bs{right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));width:auto;height:42px;border-radius:21px;padding:0 15px 0 12px;gap:7px;grid-auto-flow:column;font:700 15px system-ui,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+#bs svg{width:19px;height:19px}
+#bf{left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));width:42px;height:42px;opacity:.5}
+#bf.off{opacity:.3}#bf.off .w{display:none}
+body.cv #nv .nb:not(#bn){}body.cv #bs,body.cv #bp,body.cv #bf{display:none}
 #mb{position:fixed;right:10px;top:8px;z-index:30;height:26px;border-radius:13px;border:0;background:rgba(30,18,8,.5);color:#f4e7c3;font-size:12px;opacity:.28;padding:0 11px;letter-spacing:.5px}
 #mb:hover{opacity:1}
 #mb{display:none}
@@ -27,6 +38,7 @@ window.XL=(()=>{const T=(()=>{try{return window.top.TravelKids||null}catch(e){re
     get(){try{return +localStorage.getItem('cahier-xl-page')||0}catch(e){return 0}},set(i){try{localStorage.setItem('cahier-xl-page',i)}catch(e){}}}})();
 </script>
 <div id="xlh"></div>
+<div id="nv"><button class="nb" id="bp" aria-label="Page précédente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nb" id="bn" aria-label="Page suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="nb" id="bs" aria-label="Sommaire des jours"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg>Sommaire</button><button class="nb" id="bf" aria-label="Bruit de page"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path class="w" d="M9 13h6M9 17h4"/></svg></button></div>
 <div id="bk"><iframe id="f0" title="Page"></iframe><div class="sh" id="s0"></div><iframe id="f1" title="Page"></iframe><div class="sh" id="s1"></div><iframe id="f2" title="Page"></iframe><div class="sh" id="s2"></div></div>
 <button id="mb" aria-label="Relecture : liste des pages">relecture</button>
 <div id="pn"><button id="x">Fermer</button><h1>Relecture : 58 pages</h1><p>Mode relecture : ouvre n'importe quelle page, ou un état précis (enveloppe ouverte, plein écran, rangé…). Dans le carnet : glisser le doigt de droite à gauche tourne la page, de gauche à droite revient en arrière ; les coins cornés font de même ; le ruban rouge ouvre le sommaire.</p><div id="ls"></div></div>
@@ -38,11 +50,19 @@ const AU=new Audio();AU.preload='none';let auId='';AU.onerror=()=>{auId=''};AU.o
 function stopAudio(){try{AU.pause()}catch(e){}auId=''}
 function playAudio(id){if(auId===id){if(AU.paused)AU.play().catch(()=>{});else AU.pause();return}
   stopAudio();auId=id;AU.src='audio/'+id+'.mp3';AU.play().catch(()=>{auId=''})}
+/* bruit de page : très bref, synthétisé, avec son interrupteur propre (indépendant de la voix) */
+let FX=null,fxOn=(()=>{try{return localStorage.getItem('cahier-foley')!=='0'}catch(e){return true}})();
+function foley(){if(!fxOn)return;try{FX=FX||new (window.AudioContext||window.webkitAudioContext)();if(FX.state==='suspended')FX.resume();
+  const n=Math.floor(FX.sampleRate*.11),b=FX.createBuffer(1,n,FX.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<n;i++){const t=i/n;d[i]=(Math.random()*2-1)*Math.pow(1-t,2.2)*Math.min(1,t*40)}
+  const s=FX.createBufferSource(),f=FX.createBiquadFilter(),g=FX.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=2600;f.Q.value=.6;g.gain.value=.16;
+  s.connect(f);f.connect(g);g.connect(FX.destination);s.start()}catch(e){}}
 const pn=document.getElementById('pn'),ls=document.getElementById('ls');
 let cur=0,busy=false,drag=null,raf=0;
 const url=(i,fl)=>'pages/'+D[i].n+'.html'+(fl?'?s='+fl:'');
 const mark=i=>{XL.set(i);try{history.replaceState(null,'','#p'+i)}catch(e){}};
-function load(f,i,fl){f.idx=i;f.ready=false;f.fl=fl||'';f.el.onload=()=>{f.ready=true};f.el.src=url(i,fl);}
+function load(f,i,fl){f.idx=i;f.ready=false;f.fl=fl||'';f.el.onload=()=>{f.ready=true;warm(f.el)};f.el.src=url(i,fl);}
+function warm(el){try{[...el.contentDocument.images].forEach(im=>{if(im.decode)im.decode().catch(()=>{})})}catch(e){}}
 function reset(f){f.el.style.transform='none';f.el.style.filter='none';f.sh.style.opacity=0;f.sh.style.transform='none'}
 function layout(){ // état de repos : la page courante seule visible
   P.forEach(f=>{reset(f);const on=f.idx===cur;f.el.classList.toggle('v',on);f.el.classList.toggle('c',on);f.el.style.zIndex=on?3:1;f.sh.style.zIndex=on?4:2});
@@ -50,10 +70,13 @@ function layout(){ // état de repos : la page courante seule visible
 function neighbors(){ // précharge i+1 et i-1 dans les cadres libres
   [cur+1,cur-1].forEach(t=>{if(t<0||t>=N||P.some(f=>f.idx===t&&!f.fl))return;
     const f=P.find(f=>f.idx!==cur&&f.idx!==cur+1&&f.idx!==cur-1)||P.find(f=>f.idx!==cur&&!(f.idx===cur+1||f.idx===cur-1));if(f)load(f,t)})}
+function ui(){const b=document.body;b.classList.toggle('cv',cur===0);
+  document.getElementById('bp').hidden=cur===0;const n=document.getElementById('bn');n.hidden=cur>=N-1;n.classList.toggle('lk',cur<N-1&&!XL.ok(D[cur+1].n));
+  document.getElementById('bs').hidden=cur<=2;document.getElementById('bf').classList.toggle('off',!fxOn)}
 function jump(i,fl){stopAudio();let f=P.find(f=>f.idx===i&&f.fl===(fl||''));cur=i;
   if(!f){f=P.find(f=>f.idx!==i)||P[0];load(f,i,fl)}
   P.forEach(g=>{if(g!==f&&g.idx===i)g.idx=-1});
-  layout();pn.style.display='none';mark(i);neighbors()}
+  layout();pn.style.display='none';mark(i);neighbors();ui()}
 // ---- tourner la page
 function frameFor(i){let f=P.find(f=>f.idx===i&&!f.fl);if(!f){f=P.find(f=>f.idx!==cur&&f.idx!==i);load(f,i)}return f}
 function begin(tgt){ // prépare la feuille qui tourne : suivante = la courante se soulève ; précédente = la cible revient par-dessus
@@ -74,18 +97,19 @@ function setQ(t,q){q=Math.max(0,Math.min(1,q));t.q=q;
   t.under.sh.style.background='#000';t.under.sh.style.transform='none';
   t.under.sh.style.opacity=(t.nx?(1-q):q)*.0+(t.nx?(1-q)*.38:q*.38); // l'ombre portée sur la page dessous
 }
-function settle(t,commit){
-  cancelAnimationFrame(raf);const q0=t.q,q1=commit?1:0,dur=Math.max(160,(commit?(1-q0):q0)*620+120),t0=performance.now();busy=true;
+function settle(t,commit){if(commit){stopAudio();foley()}
+  cancelAnimationFrame(raf);const q0=t.q,q1=commit?1:0,dur=commit?(q0>0?Math.max(110,(1-q0)*230+40):230):Math.max(90,q0*180+60),t0=performance.now();busy=true;
   const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
   const step=now=>{const u=Math.min(1,(now-t0)/dur);setQ(t,q0+(q1-q0)*ease(u));
     if(u<1)raf=requestAnimationFrame(step);else done(t,commit)};raf=requestAnimationFrame(step)}
-function done(t,commit){busy=false;drag=null;t.top.el.style.willChange='';
-  if(commit){cur=t.tgt;mark(cur);stopAudio()}
-  layout();neighbors()}
-function go(i){if(busy||drag||i<0||i>=N||i===cur)return;if(!XL.ok(D[i].n))return XL.hint(D[i].n);
-  const t=begin(i);let fired=false;const fb=P.find(f=>f.idx===i&&!f.fl);
+let pend=-1,flight=-1;
+function done(t,commit){busy=false;flight=-1;drag=null;t.top.el.style.willChange='';
+  if(commit){cur=t.tgt;mark(cur)}
+  layout();neighbors();ui();if(pend>=0){const q=pend;pend=-1;go(q)}}
+function go(i){if(busy&&!drag){pend=i;return}if(drag||i<0||i>=N||i===cur)return;if(!XL.ok(D[i].n))return XL.hint(D[i].n);
+  stopAudio();flight=i;const t=begin(i);let fired=false;const fb=P.find(f=>f.idx===i&&!f.fl);
   const start=()=>{if(fired)return;fired=true;setQ(t,0);requestAnimationFrame(()=>settle(t,true))};
-  if(fb&&fb.ready)start();else{busy=true;const f=fb;f.el.onload=()=>{f.ready=true;setTimeout(start,80)};setTimeout(start,2500)}}
+  if(fb&&fb.ready)start();else{busy=true;const f=fb;f.el.onload=()=>{f.ready=true;warm(f.el);setTimeout(start,30)};setTimeout(start,2500)}}
 // glissement du doigt (messages envoyés par les pages)
 function onDrag(m){
   if(m.phase==='start'){if(busy)return;drag={t:null,dir:0,dx:0};return}
@@ -105,6 +129,10 @@ D.forEach((p,i)=>{const r=document.createElement('div');r.className='r';r.id='r'
  r.querySelector('a').onclick=e=>{e.preventDefault();jump(i)};
  p.s.forEach(([a,fl])=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>jump(i,fl);r.appendChild(b)});ls.appendChild(r)});
 document.getElementById('mb').onclick=()=>{document.querySelectorAll('#pn .r').forEach(r=>r.classList.remove('cur'));const r=document.getElementById('r'+cur);if(r)r.classList.add('cur');pn.style.display='block';if(r)r.scrollIntoView({block:'center'})};
+const at=()=>pend>=0?pend:flight>=0?flight:cur;
+document.getElementById('bp').onclick=()=>go(at()-1);document.getElementById('bn').onclick=()=>go(at()+1);
+document.getElementById('bs').onclick=()=>go(2);
+document.getElementById('bf').onclick=()=>{fxOn=!fxOn;try{localStorage.setItem('cahier-foley',fxOn?'1':'0')}catch(e){}ui();if(fxOn)foley()};
 document.getElementById('x').onclick=()=>pn.style.display='none';
 addEventListener('pointerup',e=>{if(drag&&drag.t)onDrag({phase:'end',dx:drag.dx,dt:300})});
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
