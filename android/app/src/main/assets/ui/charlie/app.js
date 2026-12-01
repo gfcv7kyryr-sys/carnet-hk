@@ -426,7 +426,7 @@ function diplome(b) {
   const left = b.firstElementChild && b.firstElementChild.firstElementChild; if (!left) return;
   const n = nStickers();
   if (n < 13 && !S.cfg.unlock) {
-    const l = document.createElement('div'); l.className = 'locked';
+    const l = document.createElement('div'); l.className = 'pglock';
     l.innerHTML = `<b>Ton diplôme t'attend !</b>Retrouve les 13 objets de Mamie<br>pour le débloquer.<div class="bar"><i style="width:${n / 13 * 100}%"></i></div><div style="margin-top:8px;font-size:24px">${n} / 13</div>`;
     left.appendChild(l);
   } else if (!S.seen.diploma) { S.seen.diploma = 1; save(); setTimeout(() => { SND.fanfare(); confetti(300); say('Félicitations Charlie ! Tu es une grande exploratrice !'); }, 400); }
@@ -604,8 +604,7 @@ function setView(v, html, title) {
   if (!kv.hidden) { kv.innerHTML = html; kv.scrollTop = 0; }
   if (title != null) $('#ptitle').textContent = title;
 }
-const TONE = { livre: ['#2340B8', '#E0338A'], cahier: ['#E08A00', '#E8467C'], stories: ['#5E5CE6', '#0A84FF'], pass: ['#0A6CF0', '#1EC8C0'], color: ['#0B9466', '#1BAFD0'], songs: ['#E3262B', '#F28C28'] };
-const door = (k, t, src, ph) => `<button class="ch-tile" data-go="${k}"><span class="ch-card${ph ? ' ph' : ''}" style="--ta:${TONE[k][0]};--tb:${TONE[k][1]}"><img src="${src}" alt=""></span><b>${t}</b></button>`;
+const door = (k, t, ico) => `<button class="ch-tile" data-go="${k}"><span class="ch-ico"><img src="img/${ico}.webp" alt=""></span><b>${t}</b></button>`;
 const sealed = (day) => `<button class="ab-item locked" data-lock><span class="ab-moon lock"><b>${day}</b></span><span class="ab-lbl">Jour ${day}</span><small>${T ? esc(T.doorText(day)) : ''}</small></button>`;
 const open = day => !day || !T || T.dayOpen(day);
 const lanterns = n => `<span class="ab-lant" aria-hidden="true">${'<i></i>'.repeat(n)}</span>`;
@@ -613,18 +612,18 @@ function home() {
   stopBook(); stopSong();
   const n = T ? T.daysToTrip() : 0, d = T ? T.tripDay() : 0;
   const big = n > 0 ? `<small>Encore</small>${n}<small>dodo${n > 1 ? 's' : ''}</small>` : d ? `<small>Jour</small>${d}<small>du voyage</small>` : '';
-  const bg = 'img/accueil.webp';   // Xiao Long sur sa valise devant la baie de Hong Kong
   setView('home', `<div class="ch-home">
-      <div class="ch-hero"><img src="${bg}" alt="">
-        <div class="ch-over gl"><span class="k">Hong Kong · Macao · Chine du Sud</span>${big ? `<div class="ch-big">${big}</div>` : '<div class="ch-big t">Les souvenirs du voyage</div>'}</div></div>
+      <h1 class="ch-title">Le carnet de Charlie</h1>
+      <div class="ch-hero"><img src="img/accueil-baie.webp" alt="">
+        <div class="ch-over gl">${big ? `<div class="ch-big">${big}</div>` : '<div class="ch-big t">Les souvenirs du voyage</div>'}<span class="k">Hong Kong · Macao · Chine du Sud</span></div></div>
       <div class="ch-tiles">
-        ${door('livre', 'Mon carnet de voyage', 'livre/a/X_cv_carnet.webp')}
-        ${door('cahier', 'Xiao Long et Mamie Nainai', 'cahier/assets/couverture-hk.webp', 1)}
-        ${door('stories', 'Histoires du soir', 'img/1a6e3ec341e432f8fbe1450b9930caca.webp')}
-        ${door('pass', 'Passeport', 'livre/a/O_passeport.webp')}
-        ${door('color', 'Coloriage', 'img/60c2c2f5285921f841870ec5b742c5bf.webp')}
-        ${door('songs', 'Musique', 'img/48e3c5d324be8f1c52b78c3ddab42e36.webp')}
-      </div></div>`, 'Le carnet de Charlie');
+        ${door('livre', 'Mon carnet', 'ico-carnet')}
+        ${door('cahier', 'Xiao Long', 'ico-boussole')}
+        ${door('stories', 'Histoires du soir', 'ico-lune')}
+        ${door('pass', 'Passeport', 'ico-passeport')}
+        ${door('color', 'Coloriages', 'ico-crayons')}
+        ${door('songs', 'Musique', 'ico-note')}
+      </div></div>`, '');
 }
 /* Les deux livres du voyage, chacun dans son cadre : le double du carnet papier, et le cahier d'aventures de Xiao Long et Mamie Nainai. */
 function openBook(k) { stopBook(); stopSong(); setView(k, `<iframe class="ab-frame" src="${k}/index.html" title=""></iframe>`, k === 'livre' ? 'Mon carnet de voyage' : 'Xiao Long et Mamie Nainai'); }
@@ -655,9 +654,10 @@ function openStory(i) {
     <button class="nav sb-nav" data-bp="-1" aria-label="Page précédente">${ARROW(-1)}</button>
     <button class="nav sb-nav next" data-bp="1" aria-label="Page suivante">${ARROW(1)}</button>
     ${hasAudio ? `<button class="sb-play" data-bplay aria-label="Écouter ou mettre en pause" hidden>${ICO.play}</button>
-    <div class="sb-start"><div class="sb-card"><div class="sb-q">Comment veut-on lire l'histoire ?</div>
-      <button class="sb-opt" data-bmode="auto"><span>${ICO.ear}</span><b>Xiao Long raconte</b><small>l'histoire se lit toute seule</small></button>
-      <button class="sb-opt alt" data-bmode="read"><span>${ICO.book}</span><b>On lit ensemble</b><small>on tourne les pages à son rythme</small></button></div></div>` : ''}</div>`,
+    <div class="sb-start"><div class="sb-card" role="dialog" aria-label="Histoire du soir"><button class="sb-x" data-sbx aria-label="Fermer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="sb-q">Histoire du soir</div>
+      <button class="sb-opt" data-bmode="auto"><i class="sb-ic"><svg viewBox="0 0 28 28" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12v4M9 8v12M14 4v20M19 8v12M24 12v4"/></svg></i><span class="sb-tx"><b>Xiao Long raconte</b><small>l'histoire se lit toute seule</small></span></button>
+      <button class="sb-opt alt" data-bmode="read"><i class="sb-ic"><svg viewBox="0 0 28 28" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 7C11 5 7 5 3.5 6v15c3.500-1 7.500-1 10.500 1 3-2 7-2 10.500-1V6C21 5 17 5 14 7zM14 7v15"/></svg></i><span class="sb-tx"><b>On lit ensemble</b><small>on tourne les pages à son rythme</small></span></button></div></div>` : ''}</div>`,
     s.title.replace(/^Jour \d+ · /, ''));
   const st = $('.sb-stage', kv); let x0 = null;
   st.addEventListener('pointerdown', e => { x0 = e.clientX; });
@@ -738,6 +738,7 @@ kv.addEventListener('click', e => {
   const c = e.target.closest('[data-col]'); if (c) return openColor(+c.dataset.col);
   const l = e.target.closest('[data-lock]'); if (l) { l.classList.remove('wiggle'); void l.offsetWidth; l.classList.add('wiggle'); SND.miss(); return; }
   const bp = e.target.closest('[data-bp]'); if (bp && book) return bookPage(book.n + +bp.dataset.bp);
+  if (e.target.closest('[data-sbx]')) { stopSpeak(); return stories(); }
   const bm = e.target.closest('[data-bmode]'); if (bm && book) { book.auto = bm.dataset.bmode === 'auto'; $('.sb-start', kv)?.remove(); const pl = $('.sb-play', kv); if (pl) pl.hidden = false; if (book.auto) playPage(); return; }
   if (e.target.closest('[data-bplay]') && book) { if (!book.audio.paused) { clearTimeout(book.timer); book.audio.pause(); } else if (book.audio.src && !book.audio.ended && book.audio.currentTime > 0) book.audio.play().catch(() => {}); else playPage(); return; }
   const so = e.target.closest('[data-song]'); if (so) return playSong(+so.dataset.song);
