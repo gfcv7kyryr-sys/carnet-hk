@@ -1,14 +1,22 @@
-/* Dans l'espace de Charlie : seulement le livre, sans les outils de l'atelier d'édition. */
+/* Dans l'espace de Charlie : le livre en plein écran (une page en portrait, la double page en paysage),
+   sans les outils de l'atelier d'édition. */
 .top,.work,.nav .opt{display:none!important}
 html,body{background:#2B2420;margin:0;overflow:hidden;height:100%}
-body{display:flex;flex-direction:column;justify-content:center;min-height:100%}
-.nav{color:#F5ECD8}
-.nav button{min-width:56px;min-height:48px;font-size:28px}
+body{display:flex;flex-direction:column;height:100%}
+.stage{flex:1 1 auto;min-height:0;height:auto!important;padding:0;align-items:flex-start;justify-content:center;overflow:hidden}
+.holder{flex:none}
+.holder.single .spread.one{border-radius:4px}
+.holder.single .spread.one::after{display:none}
+.holder.single .covsp .pg.back,.holder.single .covsp .spine{display:none}
+.nav{flex:none;color:#F5ECD8;padding:6px 10px 4px;gap:14px;flex-wrap:nowrap}
+.nav button{min-width:52px;min-height:52px;width:52px;height:52px;font-size:26px;line-height:1;background:rgba(245,236,216,.14);color:#F5ECD8;border:0;border-radius:50%;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.nav button:active{background:rgba(245,236,216,.3)}
+.where{color:#E9DCC0;min-width:120px;font-size:14px;font-weight:600}
+.sps{flex:none;flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;padding:2px 14px calc(8px + env(safe-area-inset-bottom,0px));scrollbar-width:none}
+.sps::-webkit-scrollbar{display:none}
+.sp{flex:none;min-height:38px;padding:6px 12px;color:#F5ECD8;border-color:rgba(245,236,216,.3)}
+.sp[aria-pressed=true]{color:#2B2420;background:#F5ECD8;border-color:#F5ECD8}
 .sp.lk{opacity:.4}
 .sp.lk::after{content:" 🔒";font-size:.8em}
-#xlh{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:50;background:rgba(30,18,8,.86);color:#f4e7c3;font:600 17px system-ui,sans-serif;padding:10px 18px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none}
+#xlh{position:fixed;left:50%;bottom:120px;transform:translate(-50%,20px);z-index:50;background:rgba(30,18,8,.86);color:#f4e7c3;font:600 17px system-ui,sans-serif;padding:10px 18px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none}
 #xlh.on{opacity:1;transform:translate(-50%,0)}
-.where{color:#E9DCC0}
-.nav button{background:#F5ECD8;color:#2B2420;border:0;border-radius:999px}
-.sp{color:#F5ECD8;border-color:rgba(245,236,216,.35)}
-.sp[aria-pressed=true]{color:#2B2420;background:#F5ECD8}

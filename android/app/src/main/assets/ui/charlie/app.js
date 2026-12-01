@@ -618,10 +618,10 @@ function home() {
       <div class="ch-hero"><img src="${bg}" alt="">
         <div class="ch-over gl"><span class="k">Hong Kong · Macao · Chine du Sud</span>${big ? `<div class="ch-big">${big}</div>` : '<div class="ch-big t">Les souvenirs du voyage</div>'}</div></div>
       <div class="ch-tiles">
-        ${door('livre', 'Mon carnet de voyage', 'livre/a/X_cv_carnet.webp', 1)}
+        ${door('livre', 'Mon carnet de voyage', 'livre/a/X_cv_carnet.webp')}
         ${door('cahier', 'Xiao Long et Mamie Nainai', 'cahier/assets/couverture-hk.webp', 1)}
         ${door('stories', 'Histoires du soir', 'img/1a6e3ec341e432f8fbe1450b9930caca.webp')}
-        ${door('pass', 'Passeport', 'livre/a/O_passeport.webp', 1)}
+        ${door('pass', 'Passeport', 'livre/a/O_passeport.webp')}
         ${door('color', 'Coloriage', 'img/60c2c2f5285921f841870ec5b742c5bf.webp')}
         ${door('songs', 'Musique', 'img/48e3c5d324be8f1c52b78c3ddab42e36.webp')}
       </div></div>`, 'Le carnet de Charlie');

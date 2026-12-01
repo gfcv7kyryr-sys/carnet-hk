@@ -227,13 +227,15 @@ function render(){
 
   if(window.OSB)OSB.after(cur);
 }
-function fit(){const h=document.getElementById('holder'),st=document.getElementById('stage');const w=SPREADS[cur].cover?915:888;const s=Math.min((st.clientWidth-20)/w,Math.max(420,innerHeight-230)/630,1.6);h.style.transform=`scale(${s})`;st.style.height=(630*s+28)+'px';}
+function fit(){const h=document.getElementById('holder'),st=document.getElementById('stage');if(window.OSB&&OSB.fit)return OSB.fit(h,st,SPREADS[cur]);const w=SPREADS[cur].cover?915:888;const s=Math.min((st.clientWidth-20)/w,Math.max(420,innerHeight-230)/630,1.6);h.style.transform=`scale(${s})`;st.style.height=(630*s+28)+'px';}
 function fromHash(){const m=/^#dp(\d+)$/.exec(location.hash);if(m&&+m[1]>=1&&+m[1]<=N)cur=+m[1]-1;}
 guides.addEventListener('change',render);
-document.getElementById('sps').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cur=SPREADS.findIndex(s=>s.ch===b.dataset.c);render();}});
-document.getElementById('prev').addEventListener('click',()=>{cur=(cur+N-1)%N;render();});
-document.getElementById('next').addEventListener('click',()=>{cur=(cur+1)%N;render();});
-document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input'))return;if(e.key==='ArrowRight'){cur=(cur+1)%N;render();}else if(e.key==='ArrowLeft'){cur=(cur+N-1)%N;render();}});
+document.getElementById('sps').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cur=SPREADS.findIndex(s=>s.ch===b.dataset.c);if(window.OSB)OSB.moved(1);render();}});
+const step=d=>{if(window.OSB&&OSB.half(d,SPREADS[cur]))return render();const o=cur;cur=(cur+d+N)%N;if(window.OSB)OSB.moved(d);render();if(window.OSB&&cur===o){OSB.restore();render();}};
+window.BOOK.step=step;
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input'))return;if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);});
 addEventListener('hashchange',()=>{fromHash();render();});
 new ResizeObserver(fit).observe(document.getElementById('stage'));
 if(window.OSB)cur=OSB.start(cur,/^#dp\d+$/.test(location.hash));render();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);

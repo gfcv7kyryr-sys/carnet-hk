@@ -317,7 +317,15 @@ const pack = {
   weather: WEATHER.map(([place, min, max]) => ({ place, min, max })),
   cityAudio: Object.entries(AUDIO_CITY).map(([id, e]) => ({ id, ...audio(e) })),
   // Espace de Charlie (travelos/kids/kids.json) : carnet, coloriages, histoires ; vide tant que rien n'est déposé.
-  kids: (() => { try { return JSON.parse(readFileSync(join(root, "travelos/kids/kids.json"), "utf8")); } catch { return null; } })(),
+  kids: (() => { try {
+    const k = JSON.parse(readFileSync(join(root, "travelos/kids/kids.json"), "utf8"));
+    // Un coloriage par jour : déposer travelos/kids/coloriages/j01.webp … j13.webp (ou .png), il s'ouvre le jour venu.
+    const dir = join(root, "travelos/kids/coloriages");
+    if (existsSync(dir)) k.coloriages = readdirSync(dir).filter((f) => /^j\d{2}\.(webp|png)$/.test(f)).sort().map((f) => {
+      const day = +f.slice(1, 3), st = (k.stories || []).find((x) => x.day === day);
+      return { day, title: st ? st.title.replace(/^Jour \d+ · /, "") : `Jour ${day}`, src: `travelos/kids/coloriages/${f}` };
+    });
+    return k; } catch { return null; } })(),
   // Album du voyage (travelos/album/album.json + les fichiers audio à côté) : vide tant que les chansons ne sont pas déposées.
   album: (() => { try { const a = JSON.parse(readFileSync(join(root, "travelos/album/album.json"), "utf8"));
     for (const c of a.chapters || []) c.tracks = (c.tracks || []).filter((t) => t.src && existsSync(join(root, t.src)));
