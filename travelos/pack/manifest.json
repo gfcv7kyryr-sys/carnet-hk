@@ -1,6 +1,6 @@
 {
  "formatVersion": 1,
- "packVersion": "d7741fb774b6",
+ "packVersion": "090d2a3f5a2b",
  "files": [
   {
    "path": "audio/a-ma.mp3",
@@ -2508,6 +2508,71 @@
    "sha256": "e325b47f51455e77e6a35c233e461b8e3bfc00939af47a083981154506ae2590"
   },
   {
+   "path": "travelos/kids/coloriages/j01.webp",
+   "size": 81122,
+   "sha256": "e59b0380210dfe06582fb6b47dd88deb430ccfde3dba7125813b25acb626db9e"
+  },
+  {
+   "path": "travelos/kids/coloriages/j02.webp",
+   "size": 69106,
+   "sha256": "a9df6d12036afadd7b5f2bd1fd19676ed6123fbcba9c70d4855ebbbb74bcf50f"
+  },
+  {
+   "path": "travelos/kids/coloriages/j03.webp",
+   "size": 85404,
+   "sha256": "993db0857f9a272cf1b25cb3f1f6ea9f4d0797ddca2874083e25315a0ea3c37a"
+  },
+  {
+   "path": "travelos/kids/coloriages/j04.webp",
+   "size": 91894,
+   "sha256": "5a70beb87ac4e022b77a0c17230e51e566d1c315fbe216746851791d191f0648"
+  },
+  {
+   "path": "travelos/kids/coloriages/j05.webp",
+   "size": 71370,
+   "sha256": "02d04df6a9e5e4c17195706b61b87ae14d42f24a2b3c15d2e3e92d6b4d6a734f"
+  },
+  {
+   "path": "travelos/kids/coloriages/j06.webp",
+   "size": 60568,
+   "sha256": "c0a2dcd3041112c7dad46272e62b758b593d45a2b6bc4293b72b4cf56844bd44"
+  },
+  {
+   "path": "travelos/kids/coloriages/j07.webp",
+   "size": 87492,
+   "sha256": "493263bddf0f39ab0a93216d9eb844221fa72eaa5b15aa22777f4476a420207f"
+  },
+  {
+   "path": "travelos/kids/coloriages/j08.webp",
+   "size": 71816,
+   "sha256": "bf39b0773a9731d0ebf331780b862dfcd397a12b03efabd3f8868ac9ac0189be"
+  },
+  {
+   "path": "travelos/kids/coloriages/j09.webp",
+   "size": 80954,
+   "sha256": "c0643edbd8ba641b2b27e0b6b7a1b0f2e729a323cd80ca90b022f9b7652cd704"
+  },
+  {
+   "path": "travelos/kids/coloriages/j10.webp",
+   "size": 77460,
+   "sha256": "c19e993219c88cf1812f9492b69d49f7a689f8543d779d31cdfe392ee6c052f4"
+  },
+  {
+   "path": "travelos/kids/coloriages/j11.webp",
+   "size": 84332,
+   "sha256": "f75e82163c53d2e9d5799035d66088b77e09a19182937532782d0c2156d10422"
+  },
+  {
+   "path": "travelos/kids/coloriages/j12.webp",
+   "size": 79390,
+   "sha256": "0c7d9d38e1e9723891a42ab51efba5f0588cb3b0877ef7d2b0aa19d1701ce648"
+  },
+  {
+   "path": "travelos/kids/coloriages/j13.webp",
+   "size": 76156,
+   "sha256": "9b74956e0f9b25b0870219d5be5d02bfc43393131b29fc8f2f9981797774693f"
+  },
+  {
    "path": "travelos/kids/histoires/j01-p01.webp",
    "size": 213700,
    "sha256": "a3f45cc2dbb7aaa175ed10856220fd62d091e1d18d0b3dc3422d9961cabe055c"
@@ -3174,8 +3239,8 @@
   },
   {
    "path": "travelos/pack/pack.json",
-   "size": 1221277,
-   "sha256": "d7741fb774b6ee03512072b191547b9d4dbd9ed4c1ae4bca52faa54912a565af"
+   "size": 1222393,
+   "sha256": "090d2a3f5a2b2c2a94ce968daa7ba8ab52906b84ce658acd32f3803f9dc460b6"
   },
   {
    "path": "travelos/scenes/j1-1-bg.webp",
