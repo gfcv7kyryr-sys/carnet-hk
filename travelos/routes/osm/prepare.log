@@ -1,21 +1,47 @@
-· hk-ville (cache)
-· hk-lantau (cache)
-· mo (cache)
-· gz (cache)
-· sz (cache)
-· xp3 (cache)
-· hy (cache)
-· gares (cache)
-· rail (cache)
-total 141952
-drwxr-xr-x  2 runner runner     4096 Nov 23 11:40 .
-drwxr-xr-x 11 runner runner     4096 Nov 29 23:40 ..
--rw-r--r--  1 runner runner   949324 Nov 23 11:40 gares.overpass.json
--rw-r--r--  1 runner runner 36200088 Nov 23 10:55 gz.overpass.json
--rw-r--r--  1 runner runner  5250225 Nov 23 10:51 hk-lantau.overpass.json
--rw-r--r--  1 runner runner 46532291 Nov 23 10:49 hk-ville.overpass.json
--rw-r--r--  1 runner runner     7412 Nov 23 10:58 hy.overpass.json
--rw-r--r--  1 runner runner 10593816 Nov 23 10:54 mo.overpass.json
--rw-r--r--  1 runner runner 10648239 Nov 23 11:19 rail.overpass.json
--rw-r--r--  1 runner runner 34914889 Nov 23 10:56 sz.overpass.json
--rw-r--r--  1 runner runner   239824 Nov 23 10:57 xp3.overpass.json
+  hk-ville via overpass-api.de : HTTP Error 504: Gateway Timeout (48 s)
+  hk-ville via z.overpass-api.de : HTTP Error 502: Bad Gateway (1 s)
+  hk-ville via lz4.overpass-api.de : HTTP Error 502: Bad Gateway (1 s)
+  hk-ville via maps.mail.ru : HTTP Error 504: Gateway Timeout (22 s)
+  hk-ville via overpass.nchc.org.tw : <urlopen error [Errno -2] Name or service not known> (0 s)
+  hk-ville via overpass.private.coffee : HTTP Error 504: Gateway Timeout (33 s)
+  hk-ville via overpass.kumi.systems : HTTP Error 502: Bad Gateway (250 s)
+  hk-ville via overpass-api.de : HTTP Error 502: Bad Gateway (0 s)
+  hk-ville via z.overpass-api.de : HTTP Error 504: Gateway Timeout (55 s)
+  hk-ville via lz4.overpass-api.de : HTTP Error 504: Gateway Timeout (56 s)
+· hk-ville : 36826 éléments, 44 Mo, 34 s (maps.mail.ru)
+  hk-lantau via overpass-api.de : HTTP Error 504: Gateway Timeout (52 s)
+  hk-lantau via z.overpass-api.de : HTTP Error 504: Gateway Timeout (50 s)
+  hk-lantau via lz4.overpass-api.de : HTTP Error 504: Gateway Timeout (56 s)
+· hk-lantau : 4360 éléments, 5 Mo, 12 s (maps.mail.ru)
+· mo : 10470 éléments, 10 Mo, 42 s (overpass-api.de)
+  gz via overpass-api.de : HTTP Error 502: Bad Gateway (0 s)
+  gz via z.overpass-api.de : HTTP Error 504: Gateway Timeout (54 s)
+  gz via lz4.overpass-api.de : HTTP Error 502: Bad Gateway (0 s)
+· gz : 33714 éléments, 40 Mo, 33 s (maps.mail.ru)
+· sz : 25620 éléments, 33 Mo, 67 s (overpass-api.de)
+  xp3 via overpass-api.de : HTTP Error 502: Bad Gateway (0 s)
+  xp3 via z.overpass-api.de : HTTP Error 504: Gateway Timeout (54 s)
+· xp3 : 113 éléments, 0 Mo, 36 s (lz4.overpass-api.de)
+· hy : 12 éléments, 0 Mo, 42 s (overpass-api.de)
+  gares via overpass-api.de : HTTP Error 502: Bad Gateway (0 s)
+· gares : 1364 éléments, 0 Mo, 65 s (z.overpass-api.de)
+  rail via overpass-api.de : HTTP Error 504: Gateway Timeout (55 s)
+  rail via z.overpass-api.de : HTTP Error 504: Gateway Timeout (55 s)
+  rail via lz4.overpass-api.de : HTTP Error 502: Bad Gateway (0 s)
+  rail via maps.mail.ru : HTTP Error 504: Gateway Timeout (23 s)
+  rail via overpass.nchc.org.tw : <urlopen error [Errno -2] Name or service not known> (0 s)
+  rail via overpass.private.coffee : HTTP Error 504: Gateway Timeout (32 s)
+  rail via overpass.kumi.systems : HTTP Error 504: Gateway Timeout (271 s)
+· rail : 8244 éléments, 10 Mo, 40 s (overpass-api.de)
+total 148456
+drwxr-xr-x  2 runner runner     4096 Dec  1 00:53 .
+drwxr-xr-x 11 runner runner     4096 Dec  1 00:23 ..
+-rw-r--r--  1 runner runner   951359 Dec  1 00:43 gares.overpass.json
+-rw-r--r--  1 runner runner 42401965 Dec  1 00:39 gz.overpass.json
+-rw-r--r--  1 runner runner  5250186 Dec  1 00:36 hk-lantau.overpass.json
+-rw-r--r--  1 runner runner 46859759 Dec  1 00:33 hk-ville.overpass.json
+-rw-r--r--  1 runner runner     7412 Dec  1 00:42 hy.overpass.json
+-rw-r--r--  1 runner runner 10598801 Dec  1 00:37 mo.overpass.json
+-rw-r--r--  1 runner runner 10717350 Dec  1 00:53 rail.overpass.json
+-rw-r--r--  1 runner runner 34965925 Dec  1 00:40 sz.overpass.json
+-rw-r--r--  1 runner runner   239824 Dec  1 00:41 xp3.overpass.json
