@@ -1,88 +1,88 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=1280,height=800"><title>Couverture</title><style>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Couverture</title><style>
 @font-face{font-family:'Caveat Brush';src:url(../assets/fonts/caveat-brush-latin-400-normal.woff2)}
 @font-face{font-family:'Caveat';font-weight:500;src:url(../assets/fonts/caveat-latin-500-normal.woff2)}
 @font-face{font-family:'Caveat';font-weight:700;src:url(../assets/fonts/caveat-latin-700-normal.woff2)}
 @font-face{font-family:'Special Elite';src:url(../assets/fonts/special-elite-latin-400-normal.woff2)}
-@font-face{font-family:'Andika';font-weight:400;src:url(../assets/fonts/andika-latin-400-normal.woff2)}
-@font-face{font-family:'Andika';font-weight:700;src:url(../assets/fonts/andika-latin-700-normal.woff2)}
-html,body{margin:0;height:100%;background:#1b110a;overflow:hidden;touch-action:none;overscroll-behavior:none}
-#stage{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;overflow:hidden;font-family:'Caveat',cursive;font-weight:500;user-select:none;-webkit-user-select:none}
-.el{position:absolute;box-sizing:border-box}
-.el .in{position:relative;box-sizing:border-box}
-.el img{display:block;width:100%;height:100%;pointer-events:none}
-.txt{white-space:normal;overflow:visible}
-[data-act]{cursor:pointer}
-.el{transition:opacity .35s}
-.fly{transition:transform .8s cubic-bezier(.5,.1,.3,1),opacity .6s}
-.amb{position:absolute;pointer-events:none}
-#sheet,#ovl,#fixed{position:absolute;left:0;top:0;width:1280px;height:800px}
-#sheet{z-index:10}#ovl{z-index:1000;pointer-events:none}#ovl .el{pointer-events:auto}#sheet .el:not([data-act]){pointer-events:none}#fixed{z-index:900;pointer-events:none}#fixed .el{pointer-events:auto}
-#light{left:0;top:0;width:1280px;height:800px;z-index:880;
- background:radial-gradient(ellipse 70% 60% at 14% 6%,rgba(255,238,190,.17),rgba(255,238,190,0) 70%),linear-gradient(135deg,rgba(0,0,0,0) 55%,rgba(30,10,0,.14) 100%)}
-#grain{left:0;top:0;width:1280px;height:800px;z-index:881;opacity:.08;mix-blend-mode:multiply;
- background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .25  0 0 0 0 .15  0 0 0 0 .05  0 0 0 1.4 -.25'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
-/* boutons d'interface « verre » (translucides, flou d'arrière-plan) */
-.glass{background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.14));-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);
- border:1px solid rgba(255,255,255,.62);box-shadow:0 6px 20px rgba(30,12,0,.32),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.18);color:#fff;
- display:flex;align-items:center;justify-content:center;font-family:'Andika',sans-serif;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.45)}
-.glass.dark{background:linear-gradient(145deg,rgba(60,35,15,.48),rgba(60,35,15,.26));border-color:rgba(255,255,255,.42)}
-.pw{touch-action:none;cursor:grab}
-.pl{position:absolute;top:0}
-</style></head><body><div id="stage" class="">
-<div id="illustration" class="el " data-name="Illustration de couverture" style="left:0px;top:0px;width:1280px;height:800px;z-index:0"><div class="in" style="width:100%;height:100%;background:url(../assets/couverture-hk.webp) center/cover no-repeat"></div></div>
-<div id="sheet">
-<div id="voile-ciel" class="el " data-name="Léger voile pour le titre" style="left:560px;top:0px;width:720px;height:330px;z-index:4"><div class="in" style="width:100%;height:100%;background:radial-gradient(ellipse at 60% 40%,rgba(10,20,70,.45),rgba(10,20,70,0) 70%);pointer-events:none"></div></div>
-<div id="titre" class="el txt " data-name="Titre" style="left:600px;top:40px;width:640px;height:196px;z-index:6;font-family:'Caveat Brush';font-size:104px;color:#ffd66b;line-height:90px;text-align:center;text-shadow:0 3px 0 #9b2a1c,0 6px 18px rgba(0,0,0,.55),0 0 30px rgba(255,190,80,.35)">Xiao Long<br><span style="font-size:62px;line-height:70px;color:#fff3dc">et Mamie Nainai</span></div>
-<div id="sous-titre" class="el txt " data-name="Sous-titre" style="left:600px;top:240px;width:640px;height:30px;z-index:8;font-family:'Special Elite';font-size:17px;color:#fff3dc;line-height:1.15;text-align:center;letter-spacing:2px;text-shadow:0 2px 6px rgba(0,0,0,.7)">Hong Kong · Macao · Chine du Sud</div>
-<div id="etiquette-charlie" class="el " data-name="Étiquette cartonnée" style="left:1000px;top:652px;width:236px;height:125.2px;z-index:12;filter:drop-shadow(.6px .9px .5px rgba(35,15,4,.45)) drop-shadow(1.6px 2.4px 2.6px rgba(40,20,5,.24))"><div class="in" style="transform:rotate(-4deg)"><img src="../assets/etiquette.webp" draggable="false"></div></div>
-<div id="etiquette-charlie-txt" class="el txt " data-name="Texte de l&#x27;étiquette" style="left:1073.2px;top:677px;width:141.6px;height:77.6px;z-index:14;font-family:'Caveat';font-size:23px;color:#6b3b1c;line-height:24.2px;text-align:center;font-weight:700;transform:rotate(-4deg)">Ce carnet<br>appartient<br>à Charlie</div>
-<div id="cachet" class="el " data-name="Cachet de cire : ouvrir le carnet" data-act="go:01-personnages" style="left:1178px;top:606px;width:88px;height:86.3px;z-index:16;filter:drop-shadow(1px 1.6px 1px rgba(30,12,3,.45)) drop-shadow(5px 8px 8px rgba(40,20,5,.34))"><div class="in" style="transform:rotate(10deg)"><img src="../assets/cachet.webp" draggable="false"></div></div>
-<svg id="cordon" class="el " data-name="Ficelle de l&#x27;étiquette" style="left:0px;top:0px;width:1280px;height:800px;overflow:visible;pointer-events:none;z-index:40"><path d="M1046 610 C 1030 640, 1050 668, 1046 700" stroke="#c9a06a" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+html,body{margin:0;height:100%;background:#123130;overflow:hidden;touch-action:none;overscroll-behavior:none}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;font-family:'Caveat',cursive;font-weight:500;user-select:none;-webkit-user-select:none;background:#123130 url(../assets/toile-paysage.webp) 0 0/100% 100% no-repeat}
+#stage.p{background-image:url(../assets/toile-portrait.webp)}
+.a{position:absolute;box-sizing:border-box}
+/* titre : vrai texte, estampé en or sur la toile */
+h1{margin:0;font-family:'Caveat Brush';font-weight:400;color:#f3d27c;text-align:center;line-height:.92;text-shadow:0 2px 0 #7a4a12,0 5px 0 rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.5),0 0 26px rgba(243,210,124,.18)}
+h1 b{display:block;font-weight:400}
+h1 span{display:block;white-space:nowrap;font-size:.5em;color:#fff1d6;text-shadow:0 2px 0 #3d2a14,0 5px 12px rgba(0,0,0,.5);margin-top:.12em}
+.sub{font-family:'Special Elite';color:#d9e6e2;letter-spacing:.14em;text-align:center;text-transform:uppercase;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+/* carte pliée */
+.map{background:linear-gradient(105deg,#efe0bd,#f7ecd0 45%,#ead8ae);padding:12px;box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 0 0 1px rgba(120,80,30,.25);
+ clip-path:polygon(0 3%,6% 0,30% 2%,52% 0,78% 2%,100% 0,98% 30%,100% 58%,97% 100%,60% 98%,30% 100%,0 97%,2% 60%)}
+.map i{position:absolute;inset:0;background:linear-gradient(90deg,transparent 48.6%,rgba(90,55,15,.35) 49.6%,rgba(255,255,255,.4) 50.6%,transparent 52%);pointer-events:none}
+.map img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.25) contrast(.95)}
+.sheet{background:linear-gradient(160deg,#e8d5a8,#d9c08a);box-shadow:0 6px 16px rgba(0,0,0,.45);clip-path:polygon(4% 0,100% 6%,96% 100%,0 94%,3% 40%)}
+/* photo scotchée */
+.pol{background:linear-gradient(150deg,#fbf3df,#efe2c4);box-shadow:0 14px 30px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.4),inset 0 0 0 1px rgba(120,90,40,.2)}
+.pol img{display:block;width:100%;height:auto;aspect-ratio:1010/810;object-fit:cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.tape{background:linear-gradient(180deg,rgba(255,244,205,.78),rgba(238,222,170,.7));box-shadow:0 2px 5px rgba(0,0,0,.28);border-left:2px dotted rgba(150,120,60,.25);border-right:2px dotted rgba(150,120,60,.25)}
+.cap{font-family:'Caveat';font-weight:700;color:#6b3b1c;text-align:center;line-height:1}
+/* ruban + sceau de cire : seul le sceau est cliquable */
+.rib{background:linear-gradient(180deg,#c24a2e,#a43a22);box-shadow:0 4px 8px rgba(0,0,0,.4),inset 0 0 0 3px rgba(255,255,255,.08);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%)}
+#cachet{padding:0;border:0;background:transparent;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 6px 6px rgba(0,0,0,.55));animation:pulse 2.8s ease-in-out infinite}
+#cachet img{display:block;width:100%;height:100%;pointer-events:none}
+#cachet:active{transform:scale(.94)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.hint{font-family:'Caveat';font-weight:700;color:#ffe3a6;text-shadow:0 2px 6px rgba(0,0,0,.7);text-align:center}
+.etq{filter:drop-shadow(1px 2px 2px rgba(0,0,0,.45))}.etq img{display:block;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){#cachet{animation:none}}
+</style></head><body><div id="stage">
+<h1 id="titre" class="a"><b>Xiao Long</b><span>et Mamie Nainai</span></h1>
+<div id="soustitre" class="a sub">Hong Kong · Macao · Chine du Sud</div>
+<div id="feuille" class="a sheet"></div>
+<div id="carte" class="a map"><img src="../assets/carte-hk-plan.webp" alt=""><i></i></div>
+<div id="photo" class="a pol"><img src="../assets/photo-dragons.webp" alt="Xiao Long et Mamie Nainai, deux dragons, regardent la baie de Hong Kong au coucher du soleil"></div>
+<div id="scotch" class="a tape"></div>
+<div id="etq" class="a etq"><img src="../assets/etiquette.webp" alt=""></div>
+<div id="etq-txt" class="a cap">Ce carnet<br>appartient<br>à Charlie</div>
+<div id="ruban1" class="a rib"></div><div id="ruban2" class="a rib"></div>
+<button id="cachet" class="a" data-act="go:01-personnages" aria-label="Ouvrir le carnet"><img src="../assets/sceau-cire.webp" alt=""></button>
+<div id="ouvrir" class="a hint">ouvrir le carnet</div>
 </div>
-<div id="fixed"></div>
-<div id="ovl">
-
-</div>
-</div><script>
+<script>
 const st=document.getElementById('stage');
-function fit(){const k=Math.min(innerWidth/1280,innerHeight/800);st.style.transform='scale('+k+')';st.style.left=(innerWidth-1280*k)/2+'px';st.style.top=(innerHeight-800*k)/2+'px'}
+/* deux compositions : paysage 1280×800 et portrait 800×1280 ; le tissu remplit tout le cadre */
+const L={
+ l:{W:1280,H:800,
+  titre:'left:130px;top:128px;width:600px;font-size:156px',soustitre:'left:130px;top:400px;width:600px;font-size:21px',
+  feuille:'left:762px;top:44px;width:440px;height:250px;transform:rotate(-5deg)',carte:'left:796px;top:56px;width:420px;height:220px;transform:rotate(3deg)',
+  photo:'left:742px;top:210px;width:462px;padding:24px 24px 84px;transform:rotate(-3deg)',scotch:'left:930px;top:192px;width:130px;height:38px;transform:rotate(-4deg)',
+  etq:'left:150px;top:560px;width:250px;height:132px;transform:rotate(-4deg)',etqtxt:'left:214px;top:590px;width:150px;height:80px;font-size:25px;transform:rotate(-4deg)',
+  ruban1:'left:1070px;top:592px;width:44px;height:120px;transform:rotate(18deg)',ruban2:'left:1108px;top:594px;width:44px;height:104px;transform:rotate(-14deg)',
+  cachet:'left:1050px;top:520px;width:150px;height:148px',ouvrir:'left:1020px;top:716px;width:200px;font-size:30px'},
+ p:{W:800,H:1280,
+  titre:'left:50px;top:140px;width:700px;font-size:176px',soustitre:'left:50px;top:430px;width:700px;font-size:21px',
+  feuille:'left:70px;top:520px;width:560px;height:330px;transform:rotate(-4deg)',carte:'left:96px;top:540px;width:520px;height:270px;transform:rotate(3deg)',
+  photo:'left:90px;top:575px;width:600px;padding:30px 30px 100px;transform:rotate(-2.5deg)',scotch:'left:300px;top:552px;width:150px;height:40px;transform:rotate(-3deg)',
+  etq:'left:78px;top:1086px;width:220px;height:117px;transform:rotate(-4deg)',etqtxt:'left:134px;top:1112px;width:130px;height:70px;font-size:22px;transform:rotate(-4deg)',
+  ruban1:'left:540px;top:1040px;width:46px;height:130px;transform:rotate(18deg)',ruban2:'left:582px;top:1042px;width:46px;height:112px;transform:rotate(-14deg)',
+  cachet:'left:520px;top:960px;width:170px;height:168px',ouvrir:'left:490px;top:1176px;width:230px;font-size:32px'}};
+const ids={titre:'titre',soustitre:'soustitre',feuille:'feuille',carte:'carte',photo:'photo',scotch:'scotch',etq:'etq',etqtxt:'etq-txt',ruban1:'ruban1',ruban2:'ruban2',cachet:'cachet',ouvrir:'ouvrir'};
+let cur='';
+function fit(){const p=innerHeight>innerWidth*1.02,m=L[p?'p':'l'];
+  if(cur!==(p?'p':'l')){cur=p?'p':'l';st.classList.toggle('p',p);st.style.width=m.W+'px';st.style.height=m.H+'px';
+    for(const k in ids){const e=document.getElementById(ids[k]);e.style.cssText=m[k]}}
+  const k=Math.min(innerWidth/m.W,innerHeight/m.H);st.style.transform='scale('+k+')';st.style.left=(innerWidth-m.W*k)/2+'px';st.style.top=(innerHeight-m.H*k)/2+'px'}
 addEventListener('resize',fit);fit();
-const has=f=>st.classList.contains('s-'+f);
-function refresh(){
-  const n=[...st.classList].filter(c=>/^s-f\d$/.test(c)).length;
-  if(n>=7)st.classList.add('s-all');else st.classList.remove('s-all');
-  document.querySelectorAll('[data-vis]').forEach(e=>{const ok=e.dataset.vis.split('&').every(t=>{const neg=t[0]=='!';const f=neg?t.slice(1):t;return has(f)!==neg});e.style.display=ok?'':'none'});
-  document.querySelectorAll('[data-count]').forEach(e=>{e.textContent=n+' sur 7'});
-  document.querySelectorAll('[data-count2]').forEach(e=>{e.textContent=n+'/7'});
-}
+function refresh(){}
 document.addEventListener('click',ev=>{
   const a=ev.target.closest('[data-act]');if(!a)return;
-  a.dataset.act.split(';').forEach(c=>{const i=c.indexOf(':');const k=c.slice(0,i),v=c.slice(i+1);
-    if(k=='set')st.classList.add('s-'+v);else if(k=='unset')st.classList.remove('s-'+v);
-    else if(k=='toggle')st.classList.toggle('s-'+v);
-    else if(k=='go')turn(v);else if(k=='pan')pan(+v);
-    else if(k=='exclusive'){const [a1,b1]=v.split(',');st.classList.add('s-'+a1);st.classList.remove('s-'+b1)}
-    else if(k=='audio'){if(window.parent!==window){try{window.parent.postMessage({xl:'audio',id:v},'*')}catch(e){}}}
-  });refresh();ev.stopPropagation();
+  a.dataset.act.split(';').forEach(c=>{const i=c.indexOf(':');const k=c.slice(0,i),v=c.slice(i+1);if(k=='go')turn(v)});
+  ev.stopPropagation();
 });
-/* tourner de page : dans le carnet (cadre parent) la feuille glisse ; en page isolée, simple changement de page */
 function turn(dest){
   if(window.parent!==window){try{window.parent.postMessage({xl:'go',dest:dest},'*');return}catch(e){}}
   location.href=dest+'.html';
 }
-/* panoramique de la fenêtre de zoom (cherche et trouve), limitée à UNE page */
-function setpan(l,x){x=Math.max(+l.dataset.min,Math.min(0,x));l.dataset.x=x;l.style.left=x+'px'}
-function pan(dx){const l=document.querySelector('.pl');if(l)setpan(l,(+l.dataset.x||0)+dx)}
-document.querySelectorAll('.pw').forEach(w=>{const l=w.querySelector('.pl');setpan(l,+l.dataset.min/2);
-  let sx=0,x0=0,dr=false,mv=false;
-  w.addEventListener('pointerdown',e=>{dr=true;mv=false;sx=e.clientX;x0=+l.dataset.x});
-  w.addEventListener('pointermove',e=>{if(!dr)return;const k=st.getBoundingClientRect().width/1280,dx=(e.clientX-sx)/k;if(Math.abs(dx)>6)mv=true;if(mv)setpan(l,x0+dx)});
-  addEventListener('pointerup',()=>{dr=false});
-  w.addEventListener('click',e=>{if(mv){e.stopPropagation();e.preventDefault();mv=false}},true)});
 /* geste « tourner la page » : le glissement horizontal est envoyé au cadre parent (le carnet), qui fait pivoter la feuille */
 (function(){let sx=0,sy=0,t0=0,on=false,drag=false,swallow=false,id=0;
-  const blocked=()=>st.classList.contains('s-viewer')||st.classList.contains('s-flipped');
-  addEventListener('pointerdown',e=>{if(window.parent===window||blocked())return;on=true;drag=false;sx=e.screenX;sy=e.screenY;t0=Date.now();id=e.pointerId});
+  addEventListener('pointerdown',e=>{if(window.parent===window)return;on=true;drag=false;sx=e.screenX;sy=e.screenY;t0=Date.now();id=e.pointerId});
   addEventListener('pointermove',e=>{if(!on)return;const dx=e.screenX-sx,dy=e.screenY-sy;
     if(!drag){if(Math.abs(dx)>16&&Math.abs(dx)>Math.abs(dy)*1.3){drag=true;try{document.documentElement.setPointerCapture(id)}catch(_){ }parent.postMessage({xl:'drag',phase:'start'},'*')}else return}
     parent.postMessage({xl:'drag',phase:'move',dx:dx},'*')});
@@ -91,6 +91,4 @@ document.querySelectorAll('.pw').forEach(w=>{const l=w.querySelector('.pl');setp
   addEventListener('keydown',e=>{if(window.parent!==window&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))parent.postMessage({xl:'key',k:e.key},'*')});
   addEventListener('click',ev=>{if(swallow){ev.stopPropagation();ev.preventDefault()}},true);
 })();
-const q=new URLSearchParams(location.search).get('s');if(q)q.split(',').forEach(f=>st.classList.add('s-'+f));
-refresh();
 </script></body></html>
