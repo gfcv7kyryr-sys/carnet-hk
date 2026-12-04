@@ -1,6 +1,6 @@
 {
  "day": "j1",
- "generated": "2026-12-01T22:19:55+00:00",
+ "generated": "2026-12-04T14:58:19+00:00",
  "license": "© les contributeurs d'OpenStreetMap (ODbL)",
  "anchors": {
   "station:Airport:Airport Express|機場快綫": {
@@ -4245,10 +4245,6 @@
       [
        22.294622,
        114.173728
-      ],
-      [
-       22.294577,
-       114.173723
       ],
       [
        22.294577,

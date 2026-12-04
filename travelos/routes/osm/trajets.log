@@ -56,7 +56,7 @@ k11>hotel-c : 1 segment(s) tracé(s)
   ⚠ arrêt hotel-soir : « Lijiang Island Riverside Resort / 漓江岛江畔度假酒店 » introuvable dans OSM → point approché, à confirmer
 
 hotel-matin>huangyao
-  car         122771 m  OSRM en voiture sur OpenStreetMap (117 min estimées)
+  car         122774 m  OSRM en voiture sur OpenStreetMap (117 min estimées)
 
 huangyao>hy-theatre
   walk          1250 m  OSRM à pied sur OpenStreetMap (16 min estimées)
@@ -65,16 +65,16 @@ hy-theatre>hy-banian
   walk           693 m  OSRM à pied sur OpenStreetMap (8 min estimées)
 
 hy-banian>hy-dailong
-  walk           715 m  OSRM à pied sur OpenStreetMap (6 min estimées)
+  walk           724 m  OSRM à pied sur OpenStreetMap (6 min estimées)
 
 hy-dailong>hy-anle
-  walk          1084 m  OSRM à pied sur OpenStreetMap (11 min estimées)
+  walk          1092 m  OSRM à pied sur OpenStreetMap (11 min estimées)
 
 hy-anle>huangyao-depart
   walk           741 m  OSRM à pied sur OpenStreetMap (8 min estimées)
 
 huangyao-depart>hotel-soir
-  car         122597 m  OSRM en voiture sur OpenStreetMap (117 min estimées)
+  car         122594 m  OSRM en voiture sur OpenStreetMap (117 min estimées)
 
 hotel-matin>huangyao : 1 segment(s) tracé(s)
 huangyao>hy-theatre : 1 segment(s) tracé(s)

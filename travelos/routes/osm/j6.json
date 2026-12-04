@@ -1,6 +1,6 @@
 {
  "day": "j6",
- "generated": "2026-12-01T22:22:37+00:00",
+ "generated": "2026-12-04T15:01:55+00:00",
  "license": "© les contributeurs d'OpenStreetMap (ODbL)",
  "anchors": {
   "osm:{\"R\": 600, \"entrance\": true, \"near\": [22.3047, 114.1715], \"osm\": [\"Nathan Hotel\", \"彌敦酒店\"]}": {
@@ -9423,6 +9423,10 @@
       [
        23.122777,
        113.251032
+      ],
+      [
+       23.122708,
+       113.251012
       ],
       [
        23.122051,

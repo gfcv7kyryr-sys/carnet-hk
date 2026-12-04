@@ -1,6 +1,6 @@
 {
  "day": "j8",
- "generated": "2026-12-01T22:23:03+00:00",
+ "generated": "2026-12-04T15:02:40+00:00",
  "license": "© les contributeurs d'OpenStreetMap (ODbL)",
  "anchors": {
   "hotel-matin": {
@@ -4128,6 +4128,10 @@
       [
        23.122777,
        113.251032
+      ],
+      [
+       23.122708,
+       113.251012
       ],
       [
        23.122051,

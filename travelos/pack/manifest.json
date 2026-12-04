@@ -1,6 +1,6 @@
 {
  "formatVersion": 1,
- "packVersion": "fab854f5a5e2",
+ "packVersion": "5c442aa8ac23",
  "files": [
   {
    "path": "audio/a-ma.mp3",
@@ -3239,8 +3239,8 @@
   },
   {
    "path": "travelos/pack/pack.json",
-   "size": 1222415,
-   "sha256": "fab854f5a5e23cdf58fd3db2dc3a23e01c3f99b34ed5ca629256a1a6f0381bc3"
+   "size": 1223184,
+   "sha256": "5c442aa8ac2312157216a271935d19327e8ad89513e288552ff70d56f678949e"
   },
   {
    "path": "travelos/scenes/j1-1-bg.webp",
