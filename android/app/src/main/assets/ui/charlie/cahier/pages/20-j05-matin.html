@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=1280,height=800"><title>Jour 5 · matin : la lettre de Mamie</title><style>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="../portrait.js"></script><title>Jour 5 · matin : la lettre de Mamie</title><style>
 @font-face{font-family:'Caveat Brush';src:url(../assets/fonts/caveat-brush-latin-400-normal.woff2)}
 @font-face{font-family:'Caveat';font-weight:500;src:url(../assets/fonts/caveat-latin-500-normal.woff2)}
 @font-face{font-family:'Caveat';font-weight:700;src:url(../assets/fonts/caveat-latin-700-normal.woff2)}
@@ -74,7 +74,7 @@ html,body{margin:0;height:100%;background:#1b110a;overflow:hidden;touch-action:n
 </div>
 </div><script>
 const st=document.getElementById('stage');
-function fit(){const k=Math.min(innerWidth/1280,innerHeight/800);st.style.transform='scale('+k+')';st.style.left=(innerWidth-1280*k)/2+'px';st.style.top=(innerHeight-800*k)/2+'px'}
+function fit(){const k=Math.min(innerWidth/SW,innerHeight/SH);st.style.transform='scale('+k+')';st.style.left=(innerWidth-SW*k)/2+'px';st.style.top=(innerHeight-SH*k)/2+'px'}
 addEventListener('resize',fit);fit();
 const has=f=>st.classList.contains('s-'+f);
 function refresh(){
@@ -105,7 +105,7 @@ function pan(dx){const l=document.querySelector('.pl');if(l)setpan(l,(+l.dataset
 document.querySelectorAll('.pw').forEach(w=>{const l=w.querySelector('.pl');setpan(l,+l.dataset.min/2);
   let sx=0,x0=0,dr=false,mv=false;
   w.addEventListener('pointerdown',e=>{dr=true;mv=false;sx=e.clientX;x0=+l.dataset.x});
-  w.addEventListener('pointermove',e=>{if(!dr)return;const k=st.getBoundingClientRect().width/1280,dx=(e.clientX-sx)/k;if(Math.abs(dx)>6)mv=true;if(mv)setpan(l,x0+dx)});
+  w.addEventListener('pointermove',e=>{if(!dr)return;const k=st.getBoundingClientRect().width/SW,dx=(e.clientX-sx)/k;if(Math.abs(dx)>6)mv=true;if(mv)setpan(l,x0+dx)});
   addEventListener('pointerup',()=>{dr=false});
   w.addEventListener('click',e=>{if(mv){e.stopPropagation();e.preventDefault();mv=false}},true)});
 /* geste « tourner la page » : le glissement horizontal est envoyé au cadre parent (le carnet), qui fait pivoter la feuille */
